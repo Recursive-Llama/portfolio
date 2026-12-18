@@ -1,11 +1,33 @@
 # Research history — retrospective, December 2026
 
-The public release will distinguish historical artifacts, design intentions, inspected implementations and independently reproduced results.
+My early experiments were often more ambitious than my technical abilities at the time. Many remained incomplete. Their importance is not that they anticipated every feature of today's tools, but that they record the questions I was investigating: what happens when AI can retain experience, use that experience to change future work and operate in an environment rather than a single conversation?
 
-- 2024: early model and memory experiments. September's Wizard Hat prototype contains a bounded memory store with similarity retrieval, in an ambitious multimodal assistant design. October's Morpheus prototype contains project generation, structured-output retry, SQLite project/interaction/error history, effectiveness feedback and GitHub integration. Its generation workflow retrieves recurring errors and puts them into future prompts — an early implemented example of experience influencing subsequent work. The README describes OpenAI and Anthropic collaboration; the inspected agreement implementation actually calls Anthropic and retries invalid JSON, so cross-model consensus is not demonstrated by that implementation.
-- May–July 2025: Lotus symbolic representation, context-conditioned personas, glyph interpretation, prototype memory and experimental interactive fiction. Speculative hypotheses are not established model properties.
-- August 2025: [Lotus Memory System](https://github.com/Recursive-Llama/Lotus_Memory_System/tree/8cb58c09f8633ebd20c94a0fb14a29323a02d456), recursive consolidation, memory prioritisation, retrieval and lineage.
-- September 2025–January 2026: [Lotus Trader](https://github.com/Recursive-Llama/Lotus_Trader/tree/8a2a1f3876c01d44161e871b7e006a9a9e2674d8), state detection, directional decision policy and outcome-based analysis.
-- 2026: Lotus Intelligence, Discovery Lab and Atlas turn these research questions into practical systems for commercial intelligence, evaluation and autonomous research.
+Some of the capabilities I attempted to build have since become standard components of modern agent and coding tools. My work has therefore moved towards designing the systems and information environments around those capabilities, rather than recreating the underlying tooling.
 
-The earlier repositories remain private while inspected for safe provenance. No exact repository named SAM has been identified in the connected accounts.
+## 2024 — before Lotus
+
+**Wizard Hat, September 2024.** An ambitious personal intelligence prototype. The surviving memory module implements a bounded store and similarity-based retrieval. [Original file extract](research/2024/wizard-complex_memory.py). It does not demonstrate a complete personal intelligence system or neural innovation.
+
+**Morpheus, October 2024.** An early AI-driven development environment exploring generated projects, persistent interaction and error history, retry and feedback, local testing and GitHub integration. [Original memory module](research/2024/morpheus-memory.py) and [original generation excerpt](research/2024/morpheus-generation-excerpt.txt) show how recurring errors were stored and included in subsequent generation prompts. The code configured multiple providers, but the inspected agreement implementation called Anthropic rather than demonstrating cross-model consensus. The system was an incomplete prototype, not a precursor with proven equivalence to modern coding agents.
+
+Source references are recorded below; originals remain private pending a full history review. The excerpts were copied from their historical revisions in December 2026. They are evidence, not runnable products.
+
+| Artifact | Historical source revision | File identity |
+| --- | --- | --- |
+| Wizard Hat, 16 Sep 2024 | cc4ae0ecc96bb53c16df40e7eaec6d0846d71a88 | complex_memory.py, blob 9fb4351eb678e47ed6d96b75a43a55fd6eb707a3 |
+| Morpheus, 16 Oct 2024 | 1487921ef9afb44fd7ca409655a89c822c1daab3 | morpheus/memory.py, blob 44dbf81d5239160ff586d91e5aa133c99f48b65b |
+| Morpheus generation excerpt, lines 67–94 | same revision | morpheus/dial.py, blob e3d8ba7e7981e5d2172de6f7008097d37ca46304 |
+
+## 2025 — representation, memory and practical agents
+
+May–July: Lotus Protocol explored context-conditioned behaviour, symbolic representations and semantic compression. The [July 2025 prototype](https://github.com/Recursive-Llama/Lotus_Protocol/tree/eb3e9f3f4188ab68c0eca7f2872d1c34959d0d75) preserved the original interactive/puzzle presentation. The fixed symbolic vocabulary was an experimental choice, not a demonstrated formal language.
+
+August: [Lotus Memory System](https://github.com/Recursive-Llama/Lotus_Memory_System/tree/8cb58c09f8633ebd20c94a0fb14a29323a02d456) developed these questions into memory prioritisation, recursive consolidation, lineage, context budgets and retrieval.
+
+September 2025–January 2026: Lotus Trader explored deterministic market-state detection, decision policy and outcome-based analysis. Other early prototypes investigated market data processing and agent feedback; they remain supporting history rather than core portfolio claims.
+
+## 2026 — applied systems
+
+Lotus Intelligence translated model behaviour and information architecture into personalised commercial research. Discovery Lab and CyberForge explored evaluation environments. Atlas developed the same research thread towards a shared, navigable model of an economy, where subsequent investigations can build on relationships rather than rediscover them.
+
+[Return to the evidence index](EVIDENCE.md).
