@@ -20,7 +20,7 @@ Source references are recorded below; originals remain private pending a full hi
 
 ## 2025 — representation, memory and practical agents
 
-May–July: Lotus Protocol explored context-conditioned behaviour, symbolic representations and semantic compression. The [July 2025 prototype](https://github.com/Recursive-Llama/Lotus_Protocol/tree/eb3e9f3f4188ab68c0eca7f2872d1c34959d0d75) preserved the original interactive/puzzle presentation. The fixed symbolic vocabulary was an experimental choice, not a demonstrated formal language.
+May–July: Lotus Protocol explored context-conditioned behaviour, symbolic representations and semantic compression. The [July 2025 prototype](https://github.com/Recursive-Llama/Lotus_Protocol/tree/eb3e9f3f4188ab68c0eca7f2872d1c34959d0d75) preserved the original interactive/puzzle presentation. The fixed symbolic vocabulary was an experimental choice, not a demonstrated formal language. A [December 2026 follow-up](research/glyphs/README.md) records two new cross-model decoding tests, with preserved intent commitments and limitations.
 
 August: [Lotus Memory System](https://github.com/Recursive-Llama/Lotus_Memory_System/tree/8cb58c09f8633ebd20c94a0fb14a29323a02d456) developed these questions into memory prioritisation, recursive consolidation, lineage, context budgets and retrieval.
 

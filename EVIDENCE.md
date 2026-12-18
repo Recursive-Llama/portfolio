@@ -18,7 +18,7 @@ A navigation guide for technical reviewers, not an instruction to reach a partic
 [Original repository](https://github.com/Recursive-Llama/Lotus_Memory_System/tree/8cb58c09f8633ebd20c94a0fb14a29323a02d456). Start with README, `lms/active_context_manager.py`, `lms/braiding_engine.py` and the tests. Original architecture uses importance assessment, recursive consolidation, lineage and context budgets. Source inspected; comparative performance and live execution not independently reproduced for this portfolio.
 
 ## Lotus Protocol — symbolic representation (2025)
-[Original July prototype](https://github.com/Recursive-Llama/Lotus_Protocol/tree/eb3e9f3f4188ab68c0eca7f2872d1c34959d0d75). Historical experimental interface, prompts and glyph work. The original vocabulary and speculative claims are preserved as historical context, not endorsed as proven model properties.
+[Original July prototype](https://github.com/Recursive-Llama/Lotus_Protocol/tree/eb3e9f3f4188ab68c0eca7f2872d1c34959d0d75). Historical experimental interface, prompts and glyph work. The original vocabulary and speculative claims are preserved as historical context, not endorsed as proven model properties. [December 2026 glyph experiment records](research/glyphs/README.md) include the original committed intents and reported outcomes of two follow-up tests.
 
 ## Early development research (2024)
 [Research history](RESEARCH_HISTORY.md) links to selected original source from September–October 2024. The value is dated evidence of exploratory thinking, not production maturity.
