@@ -152,4 +152,3 @@ class Memory:
 if __name__ == "__main__":
     memory = Memory(os.path.dirname(os.path.abspath(__file__)))
     memory.print_database_contents()
-
