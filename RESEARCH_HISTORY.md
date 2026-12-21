@@ -28,6 +28,10 @@ September 2025–January 2026: Lotus Trader explored deterministic market-state 
 
 ## 2026 — applied systems
 
-Lotus Intelligence translated model behaviour and information architecture into personalised commercial research. Discovery Lab and CyberForge explored evaluation environments. Atlas developed the same research thread towards a shared, navigable model of an economy, where subsequent investigations can build on relationships rather than rediscover them.
+Lotus3 and Lotus3 Autonomous explored shared knowledge, research orchestration, executive direction and experimentation. Drive and Monolith explored adjacent ways to represent financial intent and complex beliefs. Lotus Intelligence translated model behaviour and information architecture into personalised commercial research; Meta Trader developed into Stock Atlas.
+
+The [Lotus Protocol Labs research timeline](https://github.com/the-lotus-protocol/research/blob/main/TIMELINE.md) now documents this programme, including the current Atlas and Sandbox research directions and dated source references.
+
+Discovery Lab and CyberForge were separate contracted Forge work, not part of Lotus Protocol Labs' research programme.
 
 [Return to the evidence index](EVIDENCE.md).
