@@ -1,0 +1,1302 @@
+{
+ "schema": "atlas-economy/1",
+ "note": "Activities from the StockAtlas v4 economic map (5,148 US-listed companies); returns from daily closes as of 16 Dec 2026, relative to SPY.",
+ "universe": {
+  "companies": 5148,
+  "activities": 3798
+ },
+ "activities": [
+  {
+   "id": "CA-a5478ff75a71a085",
+   "name": "AI accelerator systems and processors",
+   "family": "Compute hardware, storage and networking silicon",
+   "domain": "Semiconductors & electronics",
+   "companies": [
+    "sym:NVDA"
+   ],
+   "roles": {
+    "sym:NVDA": "direct product or service"
+   },
+   "x": 150.0,
+   "y": 118,
+   "label": "AI accelerator systems and processors",
+   "universe_count": 4,
+   "others": [
+    {
+     "ticker": "AMD",
+     "name": "Advanced Micro Devices Inc."
+    },
+    {
+     "ticker": "INTC",
+     "name": "Intel Corp."
+    },
+    {
+     "ticker": "CBRS",
+     "name": "Cerebras Systems Inc."
+    }
+   ]
+  },
+  {
+   "id": "GA-6e1428e0951bd547",
+   "name": "Power grid & utility construction",
+   "family": "Electrical distribution and power conversion",
+   "domain": "Energy & power",
+   "companies": [
+    "sym:PWR"
+   ],
+   "roles": {
+    "sym:PWR": "contractor"
+   },
+   "x": 405.0,
+   "y": 118,
+   "label": "Power grid & utility construction",
+   "universe_count": 8,
+   "others": [
+    {
+     "ticker": "MTZ",
+     "name": "Mastec Inc."
+    },
+    {
+     "ticker": "IESC",
+     "name": "IES Holdings, Inc."
+    },
+    {
+     "ticker": "MWH",
+     "name": "SOLV Energy, Inc."
+    },
+    {
+     "ticker": "MYRG",
+     "name": "Myr Group Inc."
+    },
+    {
+     "ticker": "AGX",
+     "name": "Argan Inc."
+    },
+    {
+     "ticker": "ECG",
+     "name": "Everus Construction Group, Inc."
+    },
+    {
+     "ticker": "PRIM",
+     "name": "Primoris Services Corp"
+    }
+   ]
+  },
+  {
+   "id": "GA-a87fcd55f2d43afa",
+   "name": "Advanced semiconductor packaging services",
+   "family": "Semiconductor manufacturing, materials and equipment",
+   "domain": "Semiconductors & electronics",
+   "companies": [
+    "sym:IMOS",
+    "sym:ASX",
+    "sym:TSM",
+    "sym:AMKR"
+   ],
+   "roles": {
+    "sym:IMOS": "contract manufacturer",
+    "sym:ASX": "contract manufacturer",
+    "sym:TSM": "contract manufacturer",
+    "sym:AMKR": "contract manufacturer"
+   },
+   "x": 687.5,
+   "y": 118,
+   "label": "Advanced semiconductor packaging services",
+   "universe_count": 5,
+   "others": [
+    {
+     "ticker": "INTC",
+     "name": "Intel Corp."
+    }
+   ]
+  },
+  {
+   "id": "GA-24ba1c09e15f75a2",
+   "name": "Graphics processors",
+   "family": "Compute hardware, storage and networking silicon",
+   "domain": "Semiconductors & electronics",
+   "companies": [
+    "sym:NVDA"
+   ],
+   "roles": {
+    "sym:NVDA": "direct product or service"
+   },
+   "x": 150.0,
+   "y": 176,
+   "label": "Graphics processors",
+   "universe_count": 3,
+   "others": [
+    {
+     "ticker": "AMD",
+     "name": "Advanced Micro Devices Inc."
+    },
+    {
+     "ticker": "INTC",
+     "name": "Intel Corp."
+    }
+   ]
+  },
+  {
+   "id": "GA-40e222aab47579e9",
+   "name": "Database software & managed database services",
+   "family": "Developer, IT operations and infrastructure software",
+   "domain": "Software & data",
+   "companies": [
+    "sym:ORCL"
+   ],
+   "roles": {
+    "sym:ORCL": "direct product or service"
+   },
+   "x": 375.0,
+   "y": 176,
+   "label": "Database software & managed database services",
+   "universe_count": 2,
+   "others": [
+    {
+     "ticker": "MDB",
+     "name": "MongoDB, Inc."
+    }
+   ]
+  },
+  {
+   "id": "GA-47de6324d0573d61",
+   "name": "Semiconductor testing services",
+   "family": "Semiconductor manufacturing, materials and equipment",
+   "domain": "Semiconductors & electronics",
+   "companies": [
+    "sym:ASX",
+    "sym:AMKR",
+    "sym:IMOS"
+   ],
+   "roles": {
+    "sym:ASX": "contract manufacturer",
+    "sym:AMKR": "contract manufacturer",
+    "sym:IMOS": "contract manufacturer"
+   },
+   "x": 730.0,
+   "y": 176,
+   "label": "Semiconductor testing services",
+   "universe_count": 4,
+   "others": [
+    {
+     "ticker": "TRT",
+     "name": "Trio-tech International"
+    }
+   ]
+  },
+  {
+   "id": "GA-267f0f73c4ba6789",
+   "name": "Automotive compute platforms",
+   "family": "Automotive components, electronics and software",
+   "domain": "Automotive & mobility",
+   "companies": [
+    "sym:NVDA"
+   ],
+   "roles": {
+    "sym:NVDA": "direct product or service"
+   },
+   "x": 150.0,
+   "y": 234,
+   "label": "Automotive compute platforms",
+   "universe_count": 2,
+   "others": [
+    {
+     "ticker": "ECX",
+     "name": "ECARX Holdings Inc."
+    }
+   ]
+  },
+  {
+   "id": "GA-4c323c600bde6571",
+   "name": "General cloud platform services",
+   "family": "Compute cloud and data centre operations",
+   "domain": "Digital infrastructure",
+   "companies": [
+    "sym:ORCL"
+   ],
+   "roles": {
+    "sym:ORCL": "service provider"
+   },
+   "x": 360.0,
+   "y": 234,
+   "label": "General cloud platform services",
+   "universe_count": 6,
+   "others": [
+    {
+     "ticker": "GOOGL",
+     "name": "Alphabet Inc."
+    },
+    {
+     "ticker": "MSFT",
+     "name": "Microsoft Corp."
+    },
+    {
+     "ticker": "AMZN",
+     "name": "Amazon Com Inc."
+    },
+    {
+     "ticker": "BABA",
+     "name": "Alibaba Group Holding Ltd"
+    },
+    {
+     "ticker": "BIDU",
+     "name": "Baidu, Inc."
+    }
+   ]
+  },
+  {
+   "id": "GA-1a72037ea83e8e8e",
+   "name": "Merchant semiconductor wafer foundries",
+   "family": "Semiconductor manufacturing, materials and equipment",
+   "domain": "Semiconductors & electronics",
+   "companies": [
+    "sym:UMC",
+    "sym:TSM"
+   ],
+   "roles": {
+    "sym:UMC": "contract manufacturer",
+    "sym:TSM": "contract manufacturer"
+   },
+   "x": 730.0,
+   "y": 234,
+   "label": "Merchant semiconductor wafer foundries",
+   "universe_count": 4,
+   "others": [
+    {
+     "ticker": "GFS",
+     "name": "GLOBALFOUNDRIES Inc."
+    },
+    {
+     "ticker": "TSEM",
+     "name": "Tower Semiconductor Ltd"
+    }
+   ]
+  },
+  {
+   "id": "GA-94c13b1dd857e4e8",
+   "name": "Networking & connectivity chips",
+   "family": "Compute hardware, storage and networking silicon",
+   "domain": "Semiconductors & electronics",
+   "companies": [
+    "sym:NVDA"
+   ],
+   "roles": {
+    "sym:NVDA": "direct product or service"
+   },
+   "x": 150.0,
+   "y": 292,
+   "label": "Networking & connectivity chips",
+   "universe_count": 7,
+   "others": [
+    {
+     "ticker": "AVGO",
+     "name": "Broadcom Inc."
+    },
+    {
+     "ticker": "MRVL",
+     "name": "Marvell Technology, Inc."
+    },
+    {
+     "ticker": "MCHP",
+     "name": "Microchip Technology Inc."
+    },
+    {
+     "ticker": "MTSI",
+     "name": "MACOM Technology Solutions Holdings, Inc."
+    },
+    {
+     "ticker": "SMTC",
+     "name": "Semtech Corp."
+    },
+    {
+     "ticker": "MXL",
+     "name": "Maxlinear, Inc."
+    }
+   ]
+  },
+  {
+   "id": "GA-dce12130043ab2ad",
+   "name": "ERP software",
+   "family": "Enterprise applications and workflows",
+   "domain": "Software & data",
+   "companies": [
+    "sym:ORCL"
+   ],
+   "roles": {
+    "sym:ORCL": "direct product or service"
+   },
+   "x": 315.0,
+   "y": 292,
+   "label": "ERP software",
+   "universe_count": 3,
+   "others": [
+    {
+     "ticker": "SAP",
+     "name": "Sap Se"
+    },
+    {
+     "ticker": "RPGL",
+     "name": "Republic Power Group Ltd"
+    }
+   ]
+  },
+  {
+   "id": "GA-021087b545575600",
+   "name": "Electronics assembly (scope unresolved)",
+   "family": "Electronics, photonics, components and assembly",
+   "domain": "Semiconductors & electronics",
+   "companies": [
+    "sym:ASX"
+   ],
+   "roles": {
+    "sym:ASX": "contract manufacturer"
+   },
+   "x": 645.0,
+   "y": 292,
+   "label": "Electronics assembly*",
+   "universe_count": 1,
+   "others": []
+  },
+  {
+   "id": "GA-6345432a7b50645b",
+   "name": "Semiconductor equipment servicing",
+   "family": "Semiconductor manufacturing, materials and equipment",
+   "domain": "Semiconductors & electronics",
+   "companies": [
+    "sym:KLAC"
+   ],
+   "roles": {
+    "sym:KLAC": "service provider"
+   },
+   "x": 874.0,
+   "y": 292,
+   "label": "Semiconductor equipment servicing",
+   "universe_count": 6,
+   "others": [
+    {
+     "ticker": "ASML",
+     "name": "Asml Holding NV"
+    },
+    {
+     "ticker": "AMAT",
+     "name": "Applied Materials Inc. /de"
+    },
+    {
+     "ticker": "LRCX",
+     "name": "Lam Research Corp."
+    },
+    {
+     "ticker": "ACLS",
+     "name": "Axcelis Technologies Inc."
+    },
+    {
+     "ticker": "UCTT",
+     "name": "Ultra Clean Holdings, Inc."
+    }
+   ]
+  },
+  {
+   "id": "GA-db529ce41ab8fb97",
+   "name": "AI development & deployment platforms",
+   "family": "AI foundation models, developer and inference platforms",
+   "domain": "Software & data",
+   "companies": [
+    "sym:NVDA"
+   ],
+   "roles": {
+    "sym:NVDA": "service provider"
+   },
+   "x": 150.0,
+   "y": 350,
+   "label": "AI development & deployment platforms",
+   "universe_count": 8,
+   "others": [
+    {
+     "ticker": "GOOGL",
+     "name": "Alphabet Inc."
+    },
+    {
+     "ticker": "MSFT",
+     "name": "Microsoft Corp."
+    },
+    {
+     "ticker": "SPCX",
+     "name": "Space Exploration Technologies Corp."
+    },
+    {
+     "ticker": "PLTR",
+     "name": "Palantir Technologies Inc."
+    },
+    {
+     "ticker": "IBM",
+     "name": "International Business Machines Corp."
+    },
+    {
+     "ticker": "BABA",
+     "name": "Alibaba Group Holding Ltd"
+    },
+    {
+     "ticker": "SNOW",
+     "name": "Snowflake Inc."
+    }
+   ]
+  },
+  {
+   "id": "CB-feb3f3c12e52137d",
+   "name": "Data centre construction and installation",
+   "family": "Data centre physical infrastructure and power systems",
+   "domain": "Digital infrastructure",
+   "companies": [
+    "sym:PWR"
+   ],
+   "roles": {
+    "sym:PWR": "contractor"
+   },
+   "x": 420.0,
+   "y": 350,
+   "label": "Data centre construction and installation",
+   "universe_count": 9,
+   "others": [
+    {
+     "ticker": "FIX",
+     "name": "Comfort Systems Usa Inc."
+    },
+    {
+     "ticker": "EME",
+     "name": "EMCOR Group, Inc."
+    },
+    {
+     "ticker": "STRL",
+     "name": "Sterling Infrastructure, Inc."
+    },
+    {
+     "ticker": "IESC",
+     "name": "IES Holdings, Inc."
+    },
+    {
+     "ticker": "LGN",
+     "name": "Legence Corp."
+    },
+    {
+     "ticker": "DY",
+     "name": "Dycom Industries Inc."
+    },
+    {
+     "ticker": "ECG",
+     "name": "Everus Construction Group, Inc."
+    },
+    {
+     "ticker": "ACCV",
+     "name": "Accelevation Holdings Corp."
+    }
+   ]
+  },
+  {
+   "id": "CB-f3e6d001e83a8c32",
+   "name": "Printed circuit board manufacturing equipment",
+   "family": "Electronics, photonics, components and assembly",
+   "domain": "Semiconductors & electronics",
+   "companies": [
+    "sym:KLAC"
+   ],
+   "roles": {
+    "sym:KLAC": "equipment supplier"
+   },
+   "x": 838.0,
+   "y": 350,
+   "label": "Printed circuit board manufacturing equipment",
+   "universe_count": 2,
+   "others": [
+    {
+     "ticker": "SHMD",
+     "name": "SCHMID Group N.V."
+    }
+   ]
+  },
+  {
+   "id": "CA-d8c0cbcec36c4b45",
+   "name": "Human capital and payroll management software",
+   "family": "Enterprise applications and workflows",
+   "domain": "Software & data",
+   "companies": [
+    "sym:ORCL"
+   ],
+   "roles": {
+    "sym:ORCL": "direct product or service"
+   },
+   "x": 255.0,
+   "y": 408,
+   "label": "Human capital and payroll management software",
+   "universe_count": 6,
+   "others": [
+    {
+     "ticker": "WDAY",
+     "name": "Workday, Inc."
+    },
+    {
+     "ticker": "PCTY",
+     "name": "Paylocity Holding Corp"
+    },
+    {
+     "ticker": "ASUR",
+     "name": "Asure Software Inc."
+    },
+    {
+     "ticker": "ALIT",
+     "name": "Alight, Inc. / Delaware"
+    },
+    {
+     "ticker": "LAWR",
+     "name": "Robot Consulting Co., Ltd."
+    }
+   ]
+  },
+  {
+   "id": "GA-d5505eadbc1f4c5e",
+   "name": "Inspection & metrology",
+   "family": "Semiconductor manufacturing, materials and equipment",
+   "domain": "Semiconductors & electronics",
+   "companies": [
+    "sym:KLAC"
+   ],
+   "roles": {
+    "sym:KLAC": "equipment supplier"
+   },
+   "x": 907.0,
+   "y": 408,
+   "label": "Inspection & metrology",
+   "universe_count": 7,
+   "others": [
+    {
+     "ticker": "AMAT",
+     "name": "Applied Materials Inc. /de"
+    },
+    {
+     "ticker": "NVMI",
+     "name": "Nova Ltd"
+    },
+    {
+     "ticker": "ONTO",
+     "name": "Onto Innovation Inc."
+    },
+    {
+     "ticker": "CAMT",
+     "name": "Camtek Ltd"
+    },
+    {
+     "ticker": "COHU",
+     "name": "Cohu Inc."
+    },
+    {
+     "ticker": "PDFS",
+     "name": "Pdf Solutions Inc."
+    }
+   ]
+  },
+  {
+   "id": "GA-1806d89da5c1a9ba",
+   "name": "Healthcare software (scope unresolved)",
+   "family": "Healthcare and life science software and data",
+   "domain": "Healthcare",
+   "companies": [
+    "sym:ORCL"
+   ],
+   "roles": {
+    "sym:ORCL": "direct product or service"
+   },
+   "x": 255.0,
+   "y": 466,
+   "label": "Healthcare software*",
+   "universe_count": 6,
+   "others": [
+    {
+     "ticker": "ROP",
+     "name": "Roper Technologies Inc."
+    },
+    {
+     "ticker": "SSNC",
+     "name": "SS&C Technologies Holdings Inc"
+    },
+    {
+     "ticker": "TU",
+     "name": "Telus Corp."
+    },
+    {
+     "ticker": "SOLV",
+     "name": "Solventum Corp"
+    },
+    {
+     "ticker": "DOCS",
+     "name": "Doximity, Inc."
+    }
+   ]
+  },
+  {
+   "id": "GA-fcbdc87f6e59a75a",
+   "name": "Renewables & offshore construction",
+   "family": "Electrical distribution and power conversion",
+   "domain": "Energy & power",
+   "companies": [
+    "sym:PWR"
+   ],
+   "roles": {
+    "sym:PWR": "contractor"
+   },
+   "x": 450.0,
+   "y": 466,
+   "label": "Renewables & offshore construction",
+   "universe_count": 1,
+   "others": []
+  },
+  {
+   "id": "GA-1be5f441be2b82f5",
+   "name": "CRM software",
+   "family": "Enterprise applications and workflows",
+   "domain": "Software & data",
+   "companies": [
+    "sym:ORCL"
+   ],
+   "roles": {
+    "sym:ORCL": "direct product or service"
+   },
+   "x": 255.0,
+   "y": 524,
+   "label": "CRM software",
+   "universe_count": 5,
+   "others": [
+    {
+     "ticker": "CRM",
+     "name": "Salesforce, Inc."
+    },
+    {
+     "ticker": "HUBS",
+     "name": "Hubspot Inc."
+    },
+    {
+     "ticker": "MNDY",
+     "name": "monday.com Ltd."
+    },
+    {
+     "ticker": "BLKB",
+     "name": "Blackbaud Inc."
+    }
+   ]
+  },
+  {
+   "id": "GA-87d982fb888fc994",
+   "name": "Telecom & digital infrastructure construction",
+   "family": "Telecommunications networks and services",
+   "domain": "Digital infrastructure",
+   "companies": [
+    "sym:PWR"
+   ],
+   "roles": {
+    "sym:PWR": "contractor"
+   },
+   "x": 465.0,
+   "y": 524,
+   "label": "Telecom & digital infrastructure construction",
+   "universe_count": 4,
+   "others": [
+    {
+     "ticker": "MTZ",
+     "name": "Mastec Inc."
+    },
+    {
+     "ticker": "DY",
+     "name": "Dycom Industries Inc."
+    },
+    {
+     "ticker": "ITG",
+     "name": "ITG, Inc./DE/"
+    }
+   ]
+  }
+ ],
+ "rows": 8,
+ "market": {
+  "as_of": "2026-12-16",
+  "anchors": {
+   "1w": "2026-12-09",
+   "1m": "2026-11-16",
+   "3m": "2026-09-16"
+  },
+  "benchmark": {
+   "1w": -3.94619,
+   "1m": -5.91932,
+   "3m": -7.44901
+  },
+  "method": "Close-to-close price return in percent, less SPY price return in percentage points; last available trading close on or before anchor, max five calendar days prior; end close must be on the selected session. No dividends added; adjustment basis not independently verified. Group medians equal-weight members with available data. Current map memberships, not point-in-time historical membership. BW excluded for identity collision.",
+  "groups": [
+   {
+    "activity_id": "CE-4404c6e0dd82baef",
+    "activity": "Power plant generation equipment",
+    "members": [
+     {
+      "ticker": "GEV",
+      "name": "GE Vernova Inc.",
+      "role": "equipment supplier",
+      "ret": {
+       "1w": 3.44981,
+       "1m": 0.45837,
+       "3m": -17.03315
+      },
+      "rel": {
+       "1w": 7.396,
+       "1m": 6.37769,
+       "3m": -9.58414
+      }
+     },
+     {
+      "ticker": "BW",
+      "name": "Babcock & Wilcox Enterprises, Inc.",
+      "role": "equipment or component supplier",
+      "ret": {
+       "1w": null,
+       "1m": null,
+       "3m": null
+      },
+      "rel": {
+       "1w": null,
+       "1m": null,
+       "3m": null
+      }
+     }
+    ]
+   },
+   {
+    "activity_id": "CA-f7309a271b8ffaec",
+    "activity": "Data centre electrical equipment",
+    "members": [
+     {
+      "ticker": "ETN",
+      "name": "Eaton Corp plc",
+      "role": "equipment supplier",
+      "ret": {
+       "1w": -6.33468,
+       "1m": -6.42365,
+       "3m": -20.57245
+      },
+      "rel": {
+       "1w": -2.38849,
+       "1m": -0.50433,
+       "3m": -13.12344
+      }
+     },
+     {
+      "ticker": "FLEX",
+      "name": "Flex Ltd",
+      "role": "direct product or service",
+      "ret": {
+       "1w": 13.74546,
+       "1m": 8.97059,
+       "3m": -24.45783
+      },
+      "rel": {
+       "1w": 17.69165,
+       "1m": 14.88991,
+       "3m": -17.00882
+      }
+     },
+     {
+      "ticker": "NVT",
+      "name": "nVent Electric plc",
+      "role": "equipment supplier",
+      "ret": {
+       "1w": 1.36962,
+       "1m": 5.51037,
+       "3m": -21.67424
+      },
+      "rel": {
+       "1w": 5.31581,
+       "1m": 11.42969,
+       "3m": -14.22523
+      }
+     },
+     {
+      "ticker": "POWL",
+      "name": "Powell Industries Inc.",
+      "role": "equipment or component supplier",
+      "ret": {
+       "1w": -5.43576,
+       "1m": 4.76474,
+       "3m": -10.86149
+      },
+      "rel": {
+       "1w": -1.48957,
+       "1m": 10.68406,
+       "3m": -3.41248
+      }
+     }
+    ]
+   },
+   {
+    "activity_id": "GA-87e9df2f445d8977",
+    "activity": "Transformers",
+    "members": [
+     {
+      "ticker": "ESP",
+      "name": "Espey Mfg & Electronics Corp.",
+      "role": "direct product or service",
+      "ret": {
+       "1w": -6.43541,
+       "1m": -1.46133,
+       "3m": -37.13229
+      },
+      "rel": {
+       "1w": -2.48922,
+       "1m": 4.45799,
+       "3m": -29.68328
+      }
+     }
+    ]
+   },
+   {
+    "activity_id": "GA-f8208e159767bc4d",
+    "activity": "Precision castings",
+    "members": [
+     {
+      "ticker": "RGR",
+      "name": "Sturm Ruger & Co Inc.",
+      "role": "direct product or service",
+      "ret": {
+       "1w": -1.20664,
+       "1m": 3.59826,
+       "3m": 41.81326
+      },
+      "rel": {
+       "1w": 2.73955,
+       "1m": 9.51758,
+       "3m": 49.26227
+      }
+     }
+    ]
+   },
+   {
+    "activity_id": "GA-a87fcd55f2d43afa",
+    "activity": "Advanced semiconductor packaging services",
+    "members": [
+     {
+      "ticker": "IMOS",
+      "name": "Chipmos Technologies Inc.",
+      "role": "contract manufacturer",
+      "ret": {
+       "1w": -8.31576,
+       "1m": -14.59743,
+       "3m": -28.51142
+      },
+      "rel": {
+       "1w": -4.36957,
+       "1m": -8.67811,
+       "3m": -21.06241
+      }
+     },
+     {
+      "ticker": "ASX",
+      "name": "ASE Technology Holding Co., Ltd.",
+      "role": "contract manufacturer",
+      "ret": {
+       "1w": -5.63978,
+       "1m": -5.12195,
+       "3m": -17.99736
+      },
+      "rel": {
+       "1w": -1.69359,
+       "1m": 0.79737,
+       "3m": -10.54835
+      }
+     },
+     {
+      "ticker": "TSM",
+      "name": "Taiwan Semiconductor Manufacturing Co Ltd",
+      "role": "contract manufacturer",
+      "ret": {
+       "1w": -2.11104,
+       "1m": -10.50385,
+       "3m": -19.9904
+      },
+      "rel": {
+       "1w": 1.83515,
+       "1m": -4.58453,
+       "3m": -12.54139
+      }
+     },
+     {
+      "ticker": "INTC",
+      "name": "Intel Corp.",
+      "role": "direct product or service",
+      "ret": {
+       "1w": -6.77672,
+       "1m": -3.28105,
+       "3m": -46.90747
+      },
+      "rel": {
+       "1w": -2.83053,
+       "1m": 2.63827,
+       "3m": -39.45846
+      }
+     },
+     {
+      "ticker": "AMKR",
+      "name": "Amkor Technology, Inc.",
+      "role": "contract manufacturer",
+      "ret": {
+       "1w": -3.27818,
+       "1m": -8.77503,
+       "3m": -32.88562
+      },
+      "rel": {
+       "1w": 0.66801,
+       "1m": -2.85571,
+       "3m": -25.43661
+      }
+     }
+    ]
+   },
+   {
+    "activity_id": "GA-47de6324d0573d61",
+    "activity": "Semiconductor testing services",
+    "members": [
+     {
+      "ticker": "ASX",
+      "name": "ASE Technology Holding Co., Ltd.",
+      "role": "contract manufacturer",
+      "ret": {
+       "1w": -5.63978,
+       "1m": -5.12195,
+       "3m": -17.99736
+      },
+      "rel": {
+       "1w": -1.69359,
+       "1m": 0.79737,
+       "3m": -10.54835
+      }
+     },
+     {
+      "ticker": "AMKR",
+      "name": "Amkor Technology, Inc.",
+      "role": "contract manufacturer",
+      "ret": {
+       "1w": -3.27818,
+       "1m": -8.77503,
+       "3m": -32.88562
+      },
+      "rel": {
+       "1w": 0.66801,
+       "1m": -2.85571,
+       "3m": -25.43661
+      }
+     },
+     {
+      "ticker": "TRT",
+      "name": "Trio-tech International",
+      "role": "direct product or service",
+      "ret": {
+       "1w": -6.50224,
+       "1m": -15.75758,
+       "3m": -58.67195
+      },
+      "rel": {
+       "1w": -2.55605,
+       "1m": -9.83826,
+       "3m": -51.22294
+      }
+     },
+     {
+      "ticker": "IMOS",
+      "name": "Chipmos Technologies Inc.",
+      "role": "contract manufacturer",
+      "ret": {
+       "1w": -8.31576,
+       "1m": -14.59743,
+       "3m": -28.51142
+      },
+      "rel": {
+       "1w": -4.36957,
+       "1m": -8.67811,
+       "3m": -21.06241
+      }
+     }
+    ]
+   },
+   {
+    "activity_id": "GA-25829691850f246e",
+    "activity": "Semiconductor test equipment",
+    "members": [
+     {
+      "ticker": "INTT",
+      "name": "Intest Corp.",
+      "role": "direct product or service",
+      "ret": {
+       "1w": -0.5137,
+       "1m": -8.14229,
+       "3m": 7.49306
+      },
+      "rel": {
+       "1w": 3.43249,
+       "1m": -2.22297,
+       "3m": 14.94207
+      }
+     },
+     {
+      "ticker": "TRT",
+      "name": "Trio-tech International",
+      "role": "direct product or service",
+      "ret": {
+       "1w": -6.50224,
+       "1m": -15.75758,
+       "3m": -58.67195
+      },
+      "rel": {
+       "1w": -2.55605,
+       "1m": -9.83826,
+       "3m": -51.22294
+      }
+     }
+    ]
+   },
+   {
+    "activity_id": "GA-f1f8aedb843f51e7",
+    "activity": "AI data centre development",
+    "members": [
+     {
+      "ticker": "SOAR",
+      "name": "SOAR AI, Inc.",
+      "role": "development stage activity",
+      "ret": {
+       "1w": -5.75916,
+       "1m": 5.26316,
+       "3m": -5.26316
+      },
+      "rel": {
+       "1w": -1.81297,
+       "1m": 11.18248,
+       "3m": 2.18585
+      }
+     },
+     {
+      "ticker": "AIB",
+      "name": "AIB Data Centers Inc.",
+      "role": "development stage activity",
+      "ret": {
+       "1w": -21.92982,
+       "1m": -48.68838,
+       "3m": -75.1049
+      },
+      "rel": {
+       "1w": -17.98363,
+       "1m": -42.76906,
+       "3m": -67.65589
+      }
+     },
+     {
+      "ticker": "AZIO",
+      "name": "Azio AI Holdings, Inc.",
+      "role": "development stage activity",
+      "ret": {
+       "1w": -24.41537,
+       "1m": -42.81803,
+       "3m": -77.375
+      },
+      "rel": {
+       "1w": -20.46918,
+       "1m": -36.89871,
+       "3m": -69.92599
+      }
+     },
+     {
+      "ticker": "ZONE",
+      "name": "Zone Frontier Inc.",
+      "role": "development stage activity",
+      "ret": {
+       "1w": -9.62963,
+       "1m": -22.53968,
+       "3m": -70.74341
+      },
+      "rel": {
+       "1w": -5.68344,
+       "1m": -16.62036,
+       "3m": -63.2944
+      }
+     },
+     {
+      "ticker": "NXAT",
+      "name": "Nexus Advanced Technologies Inc.",
+      "role": "development stage activity",
+      "ret": {
+       "1w": -6.94767,
+       "1m": -7.24428,
+       "3m": -73.97561
+      },
+      "rel": {
+       "1w": -3.00148,
+       "1m": -1.32496,
+       "3m": -66.5266
+      }
+     },
+     {
+      "ticker": "BGDE",
+      "name": "Big Digital Energy, Inc.",
+      "role": "development stage activity",
+      "ret": {
+       "1w": -11.76471,
+       "1m": -32.58427,
+       "3m": -68.36555
+      },
+      "rel": {
+       "1w": -7.81852,
+       "1m": -26.66495,
+       "3m": -60.91654
+      }
+     },
+     {
+      "ticker": "CANG",
+      "name": "Cango Inc.",
+      "role": "development stage activity",
+      "ret": {
+       "1w": 24.34783,
+       "1m": -2.72109,
+       "3m": -32.86385
+      },
+      "rel": {
+       "1w": 28.29402,
+       "1m": 3.19823,
+       "3m": -25.41484
+      }
+     }
+    ]
+   },
+   {
+    "activity_id": "GA-fea459e0e1a133d9",
+    "activity": "LPG shipping",
+    "members": [
+     {
+      "ticker": "AIOK",
+      "name": "AI OKTO Corp.",
+      "role": "transport operator",
+      "ret": {
+       "1w": 57.43707,
+       "1m": 20.44818,
+       "3m": null
+      },
+      "rel": {
+       "1w": 61.38326,
+       "1m": 26.3675,
+       "3m": null
+      }
+     },
+     {
+      "ticker": "NVGS",
+      "name": "Navigator Gas plc",
+      "role": "transport operator",
+      "ret": {
+       "1w": -7.83224,
+       "1m": -12.72727,
+       "3m": -25.2459
+      },
+      "rel": {
+       "1w": -3.88605,
+       "1m": -6.80795,
+       "3m": -17.79689
+      }
+     },
+     {
+      "ticker": "GASS",
+      "name": "StealthGas Inc.",
+      "role": "transport operator",
+      "ret": {
+       "1w": -7.01513,
+       "1m": -13.66539,
+       "3m": -27.54555
+      },
+      "rel": {
+       "1w": -3.06894,
+       "1m": -7.74607,
+       "3m": -20.09654
+      }
+     },
+     {
+      "ticker": "LPG",
+      "name": "Dorian Lpg Ltd",
+      "role": "direct product or service",
+      "ret": {
+       "1w": -10.86492,
+       "1m": -2.02948,
+       "3m": -18.55798
+      },
+      "rel": {
+       "1w": -6.91873,
+       "1m": 3.88984,
+       "3m": -11.10897
+      }
+     },
+     {
+      "ticker": "RBNE",
+      "name": "Robin Energy Ltd.",
+      "role": "transport operator",
+      "ret": {
+       "1w": 0.9434,
+       "1m": -42.65809,
+       "3m": -96.69243
+      },
+      "rel": {
+       "1w": 4.88959,
+       "1m": -36.73877,
+       "3m": -89.24342
+      }
+     }
+    ]
+   }
+  ],
+  "by_sym": {
+   "sym:IMOS": {
+    "ret": {
+     "1w": -8.31576,
+     "1m": -14.59743,
+     "3m": -28.51142
+    },
+    "rel": {
+     "1w": -4.36957,
+     "1m": -8.67811,
+     "3m": -21.06241
+    }
+   },
+   "sym:ASX": {
+    "ret": {
+     "1w": -5.63978,
+     "1m": -5.12195,
+     "3m": -17.99736
+    },
+    "rel": {
+     "1w": -1.69359,
+     "1m": 0.79737,
+     "3m": -10.54835
+    }
+   },
+   "sym:TSM": {
+    "ret": {
+     "1w": -2.11104,
+     "1m": -10.50385,
+     "3m": -19.9904
+    },
+    "rel": {
+     "1w": 1.83515,
+     "1m": -4.58453,
+     "3m": -12.54139
+    }
+   },
+   "sym:AMKR": {
+    "ret": {
+     "1w": -3.27818,
+     "1m": -8.77503,
+     "3m": -32.88562
+    },
+    "rel": {
+     "1w": 0.66801,
+     "1m": -2.85571,
+     "3m": -25.43661
+    }
+   }
+  }
+ }
+}

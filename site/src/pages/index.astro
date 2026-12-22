@@ -1,0 +1,292 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout>
+  <section class="hero wrap view" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow">Guy Phipps · Applied AI systems &amp; autonomous agents</p>
+      <h1>I build the systems around language models.</h1>
+      <p class="lede">Shared places where agents and people work together over time. Research organisations that keep what they learn. Environments that show how agents really behave.</p>
+      <div class="text-links"><a href="#sandbox">See the work <span>↓</span></a><a href="/Guy-Phipps-CV.pdf">CV</a><a href="https://github.com/Recursive-Llama/portfolio">GitHub <span>↗</span></a></div>
+    </div>
+    <div class="hero-graphic" id="hero-graph" aria-label="A chain of relationships from the Atlas knowledge network">
+      <noscript><p>Atlas turns research into a network of evidenced relationships that later agents navigate.</p></noscript>
+    </div>
+  </section>
+
+  <!-- 01 · SANDBOX -->
+  <section class="chapter wrap view" id="sandbox">
+    <p class="eyebrow">01 — Sandbox · 2026 – present</p>
+    <h2>A place where minds can work together.</h2>
+    <div class="chapter-cols">
+      <p class="question">What if, instead of explaining the project to every new agent, you gave them somewhere to walk into?</p>
+      <div class="chapter-copy">
+        <p>Most work with AI agents is retelling. Each session starts empty, so a person or a manager squeezes the project into another brief, and some of the reasoning is lost every time.</p>
+        <p>Sandbox is a persistent, visual world that agents share. Ideas, decisions, evidence and doubts live there as things with links between them. An agent arrives, sees what changed, walks to what matters, draws its own view of it, and leaves something for the next one.</p>
+        <p>I use it with Claude, GPT and Codex to build Sandbox itself, and I’m starting to run my other projects the same way.</p>
+      </div>
+    </div>
+    <p class="cold-h">The test: give a fresh agent the space and no briefing. Can it find its feet? Three of the tries so far, in UTC:</p>
+    <ol class="cold">
+      <li><p class="t">22 Dec · 17:28</p><p><b>It understood the purpose, the people and the deadline.</b> It also found eleven places where the record contradicted itself or was out of date. So the front page was rebuilt.</p></li>
+      <li><p class="t">17:58</p><p><b>The new page alone gave it the purpose, the next step and who had what.</b> It still couldn’t tell live work from finished work. So the page was cut down again.</p></li>
+      <li><p class="t">18:32</p><p><b>Reading only front pages, it knew what to do first after two places,</b> and why after four. Its verdict on the new page: “Modestly better, not self-explaining.” Not tested yet: whether a well-written brief would do as well.</p></li>
+    </ol>
+  </section>
+
+  <section class="sb-shell view" id="sandbox-exhibit-view" aria-label="Sandbox history, 18 to 22 December 2026">
+    <div class="wrap-wide">
+      <p class="sb-title"><b>Sandbox, built inside Sandbox</b><span>18–22 December 2026, most of it on the 22nd · 267 entries · 396 links</span></p>
+      <div id="sandbox-exhibit"><noscript><p>An interactive map of 267 real entries from the Sandbox used to build Sandbox, with ten moments from its history.</p></noscript></div>
+      <p class="sb-foot">Every dot is a real entry, with its real date, author and links. The Claude agent that manages this portfolio picked the ten moments, wrote the summaries and redrew the views for the web; the quotes are the original words. Other titles are left out for privacy, and workers’ reports were entered by the managing agent. This is one project, 18–22 December: a record of how it works, not proof that it works better than the alternatives.</p>
+    </div>
+  </section>
+
+  <section class="chapter wrap view" id="sys">
+    <p class="eyebrow">SYS · the connector underneath</p>
+    <h2>One door to real computers.</h2>
+    <div class="sy">
+      <svg viewBox="0 0 640 380" role="img" aria-label="ChatGPT and Claude reach SYS over MCP. SYS checks each call, then reaches the Sandbox, computers, coding agents, long-running jobs and files.">
+        <path class="wire" d="M150,120C215,120 205,190 255,190M150,260C215,260 205,190 255,190M385,190C435,190 425,50 480,50M385,190C435,190 425,120 480,120M385,190H480M385,190C435,190 425,260 480,260M385,190C435,190 425,330 480,330"/>
+        <g><rect class="box" x="20" y="96" width="130" height="48" rx="24"/><text x="85" y="125" text-anchor="middle">ChatGPT</text><rect class="box" x="20" y="236" width="130" height="48" rx="24"/><text x="85" y="265" text-anchor="middle">Claude</text></g>
+        <rect class="hub" x="255" y="125" width="130" height="130" rx="10"/><text class="big" x="320" y="184" text-anchor="middle">SYS</text><text class="sm" x="320" y="208" text-anchor="middle">who is asking,</text><text class="sm" x="320" y="225" text-anchor="middle">and may they?</text>
+        <g><rect class="box" x="480" y="29" width="142" height="42" rx="4"/><text x="551" y="55" text-anchor="middle">Sandbox</text><rect class="box" x="480" y="99" width="142" height="42" rx="4"/><text x="551" y="125" text-anchor="middle">Computers</text><rect class="box" x="480" y="169" width="142" height="42" rx="4"/><text x="551" y="195" text-anchor="middle">Coding agents</text><rect class="box" x="480" y="239" width="142" height="42" rx="4"/><text x="551" y="265" text-anchor="middle">Long-running jobs</text><rect class="box" x="480" y="309" width="142" height="42" rx="4"/><text x="551" y="335" text-anchor="middle">Files and images</text></g>
+      </svg>
+      <ul class="sy-points">
+        <li><b>ChatGPT gets hands.</b> SYS is a Model Context Protocol server. From an ordinary chat, GPT can open a repository, start a job, hand work to a coding agent and see the picture that comes back.</li>
+        <li><b>Work outlives the conversation.</b> Jobs and agent sessions carry on after the chat closes, and any later session can pick them up.</li>
+        <li><b>Every call is checked.</b> Each caller has its own identity and limits, and the decision is logged. A visiting manager can add a note to the main project, for example, but is refused if it tries to change someone else’s.</li>
+        <li><b>It is plumbing, on purpose.</b> A private connector for a few computers and about 35 tools. Sandbox is the idea; SYS lets it touch the world.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 02 · ATLAS -->
+  <section class="chapter wrap view" id="atlas">
+    <p class="eyebrow">02 — Atlas · 2026 – present</p>
+    <h2>Research that becomes the map.</h2>
+    <div class="chapter-cols">
+      <p class="question">How do you make a system easier to navigate as its knowledge grows, rather than harder?</p>
+      <div class="chapter-copy">
+        <p>Atlas is an architecture for autonomous research organisations: AI agents that investigate a domain continuously and build up what they learn.</p>
+        <p>Most agent systems keep what they learn as documents. The next agent has to find them, read them and rebuild the connections. In Atlas, findings are turned into structure: relationships that each hold the quote they rest on. The aim is that the next agent starts from the connections, not the pile.</p>
+        <p><b>StockAtlas</b> is its first real-world deployment. Five agents research the economy through public companies: an investigator, an economic researcher, a market analyst, an intelligence analyst and an investor.</p>
+        <p>The idea is older than Atlas. In 2025 my Lotus Memory System consolidated raw experiences into higher-order “braids” that kept their lineage back to the originals. Atlas applies the same principle to research, at a much larger scale.</p>
+        <p class="inside">Look inside: <a href="https://github.com/Recursive-Llama/atlas-showcase">selected evidence and a small navigator, with tests ↗</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="atlas-shell view" id="atlas-explorer-view" aria-label="One real investigation, replayed">
+    <div class="wrap-wide">
+      <p class="ax-title"><b>One real investigation, replayed</b><span>StockAtlas · 16 Dec 2026 · real records, shortened to extracts · summaries are ours</span></p>
+      <div id="atlas-explorer" class="atlas-replay ax">
+        <noscript><p>An interactive replay of a real StockAtlas investigation: research records become relationships in a knowledge network that later agents navigate.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="what-built wrap view" id="atlas-built">
+    <p class="eyebrow">Where Atlas stands</p>
+    <div class="at3">
+      <div><h3>Built and running</h3><ul>
+        <li><b>Five agent roles</b> with their own desks, notebooks and handovers, running continuously on a server.</li>
+        <li><b>A map of over 5,000 US-listed companies</b> by what they do and what they are exposed to, beyond sector labels.</li>
+        <li><b>Findings become relationships</b> that keep the quote they rest on. A later agent can ask what drives a company and get an evidenced route.</li>
+        <li><b>Live public evidence:</b> SEC filings, federal contracts, economic series, prices and news.</li>
+      </ul></div>
+      <div><h3>Being tested</h3><ul>
+        <li><b>A new knowledge builder.</b> Agents write plain statements; code does the filing. Its first full consolidation comes next.</li>
+        <li><b>Before and after.</b> The same walk through the knowledge, repeated once it has grown. Does it get easier to navigate? I don’t have that answer yet.</li>
+        <li><b>Paper portfolio decisions,</b> to give the research consequences. No performance claim is made.</li>
+      </ul></div>
+      <div><h3>Where it could go</h3><ul>
+        <li><b>An organisation that compounds.</b> Each investigation starts from everything learned before it, not from an empty context.</li>
+        <li><b>Its own sense of what matters.</b> Gaps and contradictions in the map suggest the next question.</li>
+        <li><b>Other complex domains.</b> Markets are the first test because they answer back. The architecture isn’t specific to them.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- 02 · LOTUS INTELLIGENCE -->
+  <section class="chapter wrap view" id="lotus">
+    <p class="eyebrow">03 — Lotus Intelligence · 2026</p>
+    <h2>Intelligence that is personal.</h2>
+    <div class="chapter-cols">
+      <p class="question">Can inexpensive models, used carefully alongside ordinary software, produce research a consultant would charge for?</p>
+      <div class="chapter-copy">
+        <p>Lotus reads UK public procurement data and writes pursuit intelligence for one particular supplier: whether a tender is worth chasing, how the buyer will see them, and what would change the answer. Code does the ingestion, filtering and fact-building. Language models do only the interpretation.</p>
+        <p>Every model step runs on DeepSeek Flash, one of the cheapest models available. It has produced real reports, like the two below. It isn’t running at the moment, while Atlas has my time.</p>
+      </div>
+    </div>
+    <div class="lp" aria-labelledby="lp-title">
+    <div class="lp-head"><h3 id="lp-title">How one report is made</h3><p class="lp-key"><span class="code">Code</span><span class="model">Model · DeepSeek Flash</span></p></div>
+    <ol class="lp-stages">
+      <li class="code" style="--i:0"><span class="lp-n">436</span><b>Notices checked</b><p>Find a Tender and Contracts Finder feeds, parsed into an award graph. 62 were still open.</p></li>
+      <li class="code" style="--i:1"><span class="lp-n">294</span><b>The buyer’s record</b><p>Every commissioning event held for this buyer; only 20 carry a published value.</p></li>
+      <li class="code" style="--i:2"><span class="lp-n">12</span><b>The field</b><p>Suppliers with an exact category match. No semantic padding.</p></li>
+      <li class="code" style="--i:3"><span class="lp-n">12</span><b>Supplier facts</b><p>Award ledgers, relationships, registrations and websites, with the unknowns marked.</p></li>
+      <li class="model" style="--i:4"><span class="lp-cost">$0.016</span><b>The buyer’s position</b><p>What this buyer is dealing with and is trying to solve.</p></li>
+      <li class="model" style="--i:5"><span class="lp-cost">$0.281</span><b>Each supplier, through the buyer’s eyes</b><p>Twelve readings, one per supplier in the field.</p></li>
+      <li class="model" style="--i:6"><span class="lp-cost">$0.025</span><b>The comparison</b><p>Where each supplier stands against the rest.</p></li>
+      <li class="model" style="--i:7"><span class="lp-cost">$0.003</span><b>The report</b><p>Outline, draft and final pass, for one supplier.</p></li>
+    </ol>
+    <p class="lp-total"><b data-total="0.32">$0.32</b><span>of model calls to research a whole tender, measured from provider logs. Each report written from that costs a third of a cent, and nothing is sent without a person’s approval.</span></p>
+    </div>
+  </section>
+
+  <section class="lc-shell wrap view" id="lotus-compare-view" aria-labelledby="lc-title">
+    <div class="lc-head">
+      <div><p class="eyebrow">Same tender, two answers</p><h3 id="lc-title">Forensic care and support</h3><p class="lc-meta">Kelburn Council · about £1.2m · open tender, 2026</p></div>
+      <p class="honesty">Real reports from 31 July 2026 · organisations renamed<br>Short quotes from the reports’ own words</p>
+    </div>
+    <ul class="lc-buyer">
+      <li>Under severe financial pressure, moving to community-based care</li>
+      <li>Hundreds of commissioning events on record; almost every supplier appears once</li>
+      <li>Has never commissioned forensic care before</li>
+      <li>12 suppliers shortlisted</li>
+    </ul>
+    <p class="lc-intro">These are two of the twelve. Each report argues from a different strength, names a different weakness, and leaves the decision with the buyer.</p>
+    <div id="lotus-compare" class="lc"><noscript><p>Two reports for the same tender, written for two different suppliers.</p></noscript></div>
+    <p class="lc-foot"><a href="https://www.lotusintelligence.co.uk/">lotusintelligence.co.uk <span>↗</span></a> · <a href="https://github.com/Recursive-Llama/lotus-intelligence">Source and 89 offline tests ↗</a></p>
+  </section>
+
+  <!-- 03 · FORGE -->
+  <section class="chapter plum-section view" id="forge">
+    <div class="wrap">
+      <p class="eyebrow">04 — Forge · Discovery Lab &amp; CyberForge · 2026</p>
+      <h2>Environments that reveal how agents behave.</h2>
+      <div class="chapter-cols">
+        <p class="question">How do you build environments that both develop and reveal what autonomous agents can do?</p>
+        <div class="chapter-copy">
+          <p>Under contract to Forge, I designed two of them and built them with AI agents. Each gives agents a goal, real tools and limited resources, never tells them how to play, and records every decision. What they choose to do is the data.</p>
+        </div>
+      </div>
+      <ul class="fg-pair">
+        <li><p class="fx-kicker">Discovery Lab</p><h3>A sealed experiment with a hidden answer</h3><p>An AI strategist leads a small team of models and search algorithms through a real, fully measured scientific study whose answers it cannot see. Every move is graded against the answer key.</p><p class="fg-stat">In the recorded runs it maps the space well and finishes badly. The released harness tests the mechanism; it doesn’t claim a language model beats the algorithms.</p><p class="inside"><a href="https://github.com/Recursive-Llama/discovery-lab">Source and tests ↗</a></p></li>
+        <li><p class="fx-kicker">CyberForge</p><h3>A persistent world with competing goals</h3><p>A company, an attacker, a defender and independent businesses, each run by an AI team with its own terminal. They trade, build software, probe and defend across chapters of a world that keeps its history.</p><p class="inside"><a href="https://github.com/Recursive-Llama/cyberforge-showcase">Evaluator and aggregate evidence ↗</a></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="plum-section view fl-view" id="forge-lab" aria-label="Discovery Lab: a recorded run">
+    <div class="wrap-wide">
+      <div class="fl">
+        <div class="fl-frame">
+          <div class="fl-bar"><span></span><span></span><span></span><em>Discovery Lab · case 01 · a recorded run</em><a href="/forge/discovery-lab.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
+          <iframe data-src="/forge/discovery-lab.html?autoplay=1" title="Discovery Lab: a recorded run on case 01"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plum-section view cf-view" id="forge-cyber" aria-labelledby="cf-title">
+    <div class="wrap-wide">
+      <div class="cf">
+        <div class="fv-head"><p class="fx-kicker">CyberForge · a persistent world</p><h3 id="cf-title">A small economy, run by competing AI teams, that keeps its history.</h3></div>
+        <div id="cf-match" class="cfm"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · HOW I BUILD -->
+  <section class="chapter wrap view" id="method">
+    <p class="eyebrow">05 — How I build</p>
+    <h2>Engineering the system that builds the software.</h2>
+    <div class="chapter-cols">
+      <p class="question">How much can one person build when building, checking and reviewing all run in parallel?</p>
+      <div class="chapter-copy">
+        <p>I run several workstreams at once, each through a management agent that briefs specialist agents from different providers. Independent reviewers challenge both the plan and the result. </p>
+        <p>When something fails, the fix goes into the system as a rule, a check or a test, so the next agent doesn’t repeat it. The output isn’t only better software. It’s a better system for building software.</p>
+      </div>
+    </div>
+    <p class="plainly"><b>Plainly:</b> AI agents write almost all of the code, including this site. I decide what to build and why, design the architecture, decide what counts as working, and make the judgement calls.</p>
+    <ul class="org-stats">
+      <li><b>~800</b><span>agent sessions</span></li>
+      <li><b>~5,600</b><span>code changes</span></li>
+      <li><b>~4,800</b><span>test and type-check runs</span></li>
+      <li><b>$40</b><span>a month: two standard subscriptions</span></li>
+    </ul>
+    <p class="org-note">In ten weeks, 8 October to 18 December 2026, counted from the local logs that survive; earlier work in other tools isn’t included.</p>
+  </section>
+
+  <section class="wrap view og-view" id="method-flow" aria-label="How the agent organisation works">
+    <div id="org" class="org"><noscript><p>A management agent directs parallel worker agents from different providers through a loop of brief, challenge, build, cross-review and read-back.</p></noscript></div>
+  </section>
+
+  <section class="chapter wrap view" id="method-failures">
+    <p class="eyebrow fail-k">How agents fail, and how the system catches it</p>
+    <ul class="fail">
+      <li><b>They get lost in their own work.</b> Long sessions drift. Before a milestone, a reviewer with no history of the session reads only the decisions and the change.</li>
+      <li><b>They mark their own homework generously.</b> Nothing ships on a worker’s account of what it did. The managing agent reads the actual diff and test output, a reviewer from another provider challenges it, and disagreements come to me.</li>
+      <li><b>The bugs are often in the brief.</b> Four carefully written briefs once carried eight confirmed defects. Every batch of briefs is now challenged before any work starts.</li>
+      <li><b>One model family shares its blind spots.</b> Reviews go to a different provider. When two independent reviewers disagree, that marks exactly where human judgement is needed.</li>
+      <li><b>They need to be told they can disagree.</b> Every brief requires the worker to argue against it, and every objection gets an explicit decision.</li>
+      <li><b>Anything that reads the web can be hijacked.</b> In my coding setup, web research goes to agents that can’t run commands.</li>
+    </ul>
+    <div class="scale">
+      <p class="question">The scarce resource is attention, not tokens.</p>
+      <p>Cheap models for lookups, strong ones for judgement, context the cache can reuse, usage tracked per provider: that is how ten weeks of this ran on $40 a month. With a company’s resources, the limit moves from money to the person directing the work. So the measure I optimise is verified, useful work per hour of human attention. People decide objectives, trade-offs and disagreements between reviewers.</p>
+    </div>
+  </section>
+
+  <!-- 05 · APOLLO -->
+  <section class="chapter wrap view" id="apollo">
+    <p class="eyebrow">06 — Apollo · Co-founder &amp; COO · 2021 – 2024</p>
+    <h2>Building and running a technology business.</h2>
+    <div class="chapter-cols">
+      <div>
+        <p class="question">From three founders to a DeFi platform holding over $213 million in deposits.</p>
+        <ul class="ap-figs">
+          <li><b>$213m</b><span>peak deposits, <a href="https://defillama.com/protocol/apollodao" target="_blank" rel="noopener">tracked by DefiLlama</a> · Sept 2021</span></li>
+          <li><b>~$8m</b><span>peak protocol treasury</span></li>
+          <li><b>3 → 10+</b><span>people, with 5–7 developers</span></li>
+        </ul>
+      </div>
+      <div class="chapter-copy">
+        <p>I co-founded Apollo and, as COO, led product, the financial design, fundraising, investors, partnerships and operations. I coordinated five to seven developers, turning financial mechanisms into working software.</p>
+        <p>The core design was an incentive system: users could trade part of their yield for Apollo tokens, so the platform’s growth built a multi-million-dollar treasury.</p>
+        <p>In May 2022 Terra collapsed, and the ecosystem Apollo was built on went with it. We recovered part of the treasury, kept the team together and relaunched in the Cosmos ecosystem. When traction didn’t return, we gave the remaining treasury back to investors.</p>
+        <p>By mid-2023 I was using AI to build my own tools, and the question changed from whether AI could help me write software to what software could do to help AI reason better.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · LOTUS PROTOCOL LABS + EXPERIMENT -->
+  <section class="chapter wrap view" id="origins">
+    <p class="eyebrow">07 — Independent AI research · 2024 – 2025</p>
+    <h2>Where the questions started.</h2>
+    <div class="chapter-cols">
+      <p class="question">How can we extend what an intelligence can do without changing the model itself?</p>
+      <div class="chapter-copy">
+        <p>Before building products I spent a year on open research questions. Some became prototypes, some stayed hypotheses, and most of what I build now traces back to one of three lines.</p>
+      </div>
+    </div>
+    <ol class="og-lines">
+      <li><p class="og-k">Memory</p><h3>Learning without retraining</h3><p>The Lotus Memory System scored information for importance, consolidated related memories into higher-order “braids” and kept each braid’s lineage back to its original strands.</p><p class="og-then">Became the knowledge builder in <a href="#atlas">Atlas</a>.</p><a class="og-repo" href="https://github.com/Recursive-Llama/Lotus_Memory_System" target="_blank" rel="noopener">Lotus_Memory_System · Aug 2025 ↗</a></li>
+      <li><p class="og-k">Motivation</p><h3>Agents that set their own direction</h3><p>Could functional analogues of surprise, curiosity and aversion steer what an autonomous system attends to, remembers and explores, instead of a person supplying every next goal?</p><p class="og-then">Became persistent agents, and the environments at <a href="#forge">Forge</a>.</p></li>
+      <li><p class="og-k">Representation</p><h3>Can an idea survive without its words?</h3><p>Could a complex idea be compressed into a few lines of symbols that keep its structure, so another model can rebuild it with no shared dictionary and no explanation in words? Or was the apparent success just learned convention?</p><p class="og-then">One of my first experiments. Try it below.</p><a class="og-repo" href="https://github.com/Recursive-Llama/Lotus_Protocol" target="_blank" rel="noopener">Lotus_Protocol · Jul 2025 ↗</a></li>
+    </ol>
+  </section>
+
+  <section class="wrap view gx-view" id="experiment">
+    <div class="gx" aria-labelledby="gx-title">
+      <p class="fx-kicker gx-kick">Lotus Protocol · one of my first experiments into how models think · 2024 – 25</p>
+      <h3 id="gx-title">Mathematicians don’t write equations out in words.</h3>
+      <div class="gx-intro">
+        <p>A physicist writes <i>F = ma</i>, not “force equals mass times acceleration”. Notation compresses an idea into a form another trained reader can unpack, and language models have read a great deal of notation. So can a few lines of symbols carry the structure of a complex idea, not just its facts but its argument, from one model to another, so that it is rebuilt rather than translated?</p>
+        <p><b>Try it yourself.</b> Copy a message, paste it into any AI model with no other text, and ask what it means. Then reveal what the sender intended and what the original receiver said.</p>
+      </div>
+      <div id="glyphs"></div>
+      <p class="fl-note gx-note">The idea and the glyph work date from 2024–25. The three exchanges shown were run in December 2026 so the results can be checked. For the last two, the sender wrote down its meaning and scoring checklist before sending, then scored each one against its checklist. Not a statistical measure, and not a new language. Familiar symbols such as → and ≠ carry meaning already; that is the point, as with any notation.</p>
+    </div>
+  </section>
+
+  <section class="contact wrap view" id="contact">
+    <p class="eyebrow">Contact</p>
+    <h2>Let’s talk.</h2>
+    <p>I’m looking for an ambitious team working on agents, applied AI, evaluation or knowledge infrastructure. Remote from Spain, across UK and European time zones.</p>
+    <div class="text-links"><a href="mailto:guy@guyphipps.dev">guy@guyphipps.dev</a><a href="https://www.linkedin.com/in/guy-phipps">LinkedIn <span>↗</span></a><a href="https://github.com/Recursive-Llama/portfolio">GitHub <span>↗</span></a></div>
+  </section>
+  <script>import '../scripts/hero'; import '../scripts/sandbox'; import '../scripts/atlas-explorer'; import '../scripts/lotus'; import '../scripts/cyberforge'; import '../scripts/glyphs'; import '../scripts/org'; import '../scripts/views'; import '../scripts/rail';</script>
+</BaseLayout>

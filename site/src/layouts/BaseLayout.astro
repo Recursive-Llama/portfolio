@@ -1,0 +1,45 @@
+---
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '../styles/global.css';
+import '../styles/atlas.css';
+import '../styles/chapters.css';
+import '../styles/lotus.css';
+import '../styles/forge.css';
+import '../styles/glyphs.css';
+import '../styles/org.css';
+import '../styles/views.css';
+import '../styles/sandbox.css';
+
+interface Props { title?: string }
+const { title = 'Guy Phipps — Applied AI systems' } = Astro.props;
+const description = 'Guy Phipps designs and builds AI systems: Sandbox, a shared world for agents, and Atlas, a research organisation that keeps what it learns.';
+const url = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/social-card.png', Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="Guy Phipps home">GP<span>·</span></a>
+      <nav aria-label="Primary navigation"><a class="nv-s" href="/#sandbox">Sandbox</a><a class="nv-s" href="/#atlas">Atlas</a><a class="nv-s" href="/#lotus">Lotus Intelligence</a><a class="nv-s" href="/#forge">Forge</a><a class="nv-s" href="/#method">How I build</a><a class="nv-s" href="/#apollo">Apollo</a><a class="nv-s" href="/#origins">Research</a><a class="nv-m" href="/#sandbox">Work</a><a href="/#contact">Contact</a><a href="/Guy-Phipps-CV.pdf">CV ↗</a></nav>
+    </header>
+    <main><slot /></main>
+    <footer><span>Guy Phipps</span><span>Applied AI systems &amp; autonomous agents</span></footer>
+  </body>
+</html>

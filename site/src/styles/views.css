@@ -1,0 +1,125 @@
+/* Views: one screen per view on desktop; ordinary scrolling on phones and short screens. */
+.next-view { display:none; }
+@media (min-width:900px) and (min-height:680px) {
+  html { scroll-snap-type:y proximity; }
+  .view { position:relative; min-height:100svh; box-sizing:border-box; scroll-snap-align:start; }
+  .view:not(.hero) { display:flex; flex-direction:column; justify-content:center; padding-top:56px; padding-bottom:76px; }
+  .hero.view { min-height:calc(100svh - 76px); scroll-snap-align:none; }
+  .chapter.view { padding-top:56px; padding-bottom:76px; }
+  .plum-section.chapter.view { padding-bottom:76px; }
+  .view > .wrap, .view > .wrap-wide { width:100%; box-sizing:border-box; }
+  .next-view { display:grid; place-items:center; position:absolute; left:50%; bottom:18px; transform:translateX(-50%); width:38px; height:38px; border-radius:50%;
+    border:1px solid color-mix(in srgb, currentColor 28%, transparent); background:none; color:inherit; opacity:.55; cursor:pointer; font:15px 'JetBrains Mono',monospace; transition:opacity .2s, transform .2s; }
+  .next-view:hover { opacity:1; transform:translateX(-50%) translateY(2px); }
+  .contact.view { padding-bottom:56px; }
+}
+.js-views .rv { opacity:0; transform:translateY(14px); transition:opacity .7s ease, transform .7s ease; transition-delay:calc(var(--d) * 80ms); }
+.js-views .view.in .rv { opacity:1; transform:none; }
+
+/* Atlas explorer view: fit the map to the screen */
+.ax-title { display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin:0 0 14px; }
+.ax-title b { font-weight:500; font-size:19px; color:var(--ivory); }
+.ax-title span { font:11px 'JetBrains Mono',monospace; color:#a89ba3; }
+@media (min-width:900px) and (min-height:680px) {
+  .atlas-shell.view { padding-top:28px; padding-bottom:62px; justify-content:flex-start; }
+  .atlas-shell.view .ar-timeline { margin-bottom:14px; padding:8px 0 6px; }
+  .atlas-shell.view .ax-bar { padding-bottom:10px; }
+  .atlas-shell.view .ax-body { margin-top:10px; }
+  .atlas-shell.view .ax-body > .ar-graph svg { height:calc(100svh - 360px); min-height:380px; }
+  .atlas-shell.view .ax-side { max-height:calc(100svh - 360px); min-height:380px; overflow:auto; }
+}
+
+/* What's built view */
+.what-built.view .ax-coming { margin-top:34px; }
+
+/* Lotus: $0.32 under the question */
+.lp-total { margin:28px 0 0; display:flex; gap:16px; align-items:baseline; max-width:520px; }
+.lp-total b { font-size:44px; font-weight:500; letter-spacing:-.03em; color:var(--plum); }
+.lp-total span { font-size:15px; line-height:1.5; color:#4d4649; }
+#lotus .lp { margin-top:40px; }
+
+/* Forge title view */
+.fg-pair { list-style:none; padding:0; margin:46px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+.fg-pair li { border-top:1px solid rgba(247,244,238,.16); padding-top:18px; }
+.fg-pair h3 { margin:0 0 10px; font-size:23px; font-weight:500; color:#fff; }
+.fg-pair p:not(.fx-kicker) { margin:0; color:#e1d6d9; font-size:16px; line-height:1.55; }
+.fv-head { margin-bottom:18px; }
+.fv-head h3 { margin:0; font-size:26px; line-height:1.2; font-weight:500; color:#fff; max-width:1000px; }
+.fl-view .fl, .cf-view .cf { margin-top:0; }
+@media (min-width:900px) and (min-height:680px) {
+  .fl-view.view, .cf-view.view { padding-top:34px; padding-bottom:66px; }
+  .fl-view .fl-frame { margin-top:0; }
+  .fl-view .fl-frame iframe { height:calc(100svh - 330px); min-height:400px; }
+  .fl-view .fl-stats { margin-top:16px; gap:28px; }
+  .fl-view .fl-stats li { padding-top:10px; display:flex; gap:12px; align-items:baseline; }
+  .fl-view .fl-stats b { font-size:24px; margin:0; white-space:nowrap; }
+  .fl-view .fl-stats span { font-size:13px; }
+}
+@media (max-width:899px) { .fg-pair { grid-template-columns:1fr; } .lp-total { flex-direction:column; gap:4px; } }
+
+/* Experiment view */
+.gx-view .gx { margin-top:0; padding-top:0; border-top:0; }
+
+/* Fitting refinements */
+@media (min-width:900px) and (min-height:680px) {
+  .atlas-shell.view .ar-graph .ar-hover { position:absolute; left:0; right:0; bottom:0; background:rgba(33,23,31,.92); border-top:0; min-height:0; }
+  .atlas-shell.view .ar-graph .ar-hover:empty { display:none; }
+  .atlas-shell.view .ax-body > .ar-graph svg, .atlas-shell.view .ax-side { height:calc(100svh - 352px); max-height:calc(100svh - 352px); }
+  #lotus .lp-head { margin-bottom:12px; }
+  #lotus .lp-head h3 { font-size:24px; letter-spacing:-.01em; }
+  #lotus .lp-stages li { padding:12px 12px 14px; }
+}
+@media (min-width:900px) and (min-height:680px) and (max-height:1000px) {
+  #lotus .lp-stages p { display:none; }
+  #lotus .lp { margin-top:30px; }
+  #lotus .lp-total { margin-top:20px; }
+  #lotus .chapter-copy p { font-size:16.5px; }
+}
+@media (min-width:900px) and (min-height:680px) and (max-height:860px) {
+  .view:not(.hero):not(.atlas-shell):not(.fl-view):not(.cf-view) { padding-top:36px; padding-bottom:64px; }
+  .view h2 { font-size:clamp(40px,4.2vw,56px); }
+  .view .chapter-cols { margin-top:22px; }
+  .chapter.view .question { font-size:clamp(22px,2.2vw,27px); }
+  .chapter-copy p { font-size:16.5px; }
+  .what-built.view li { font-size:16px; }
+  .what-built.view .ax-coming { margin-top:22px; }
+  .lc-shell.view .lc-intro { display:none; }
+  .gx-view .gx-cards { margin-top:26px; }
+  .gx-view h3#gx-title { font-size:34px; }
+  .gx-view .gx-intro p { font-size:16px; }
+}
+@media (min-width:900px) and (min-height:680px) and (max-height:860px) {
+  .what-built.view ul { margin-top:14px; }
+  .what-built.view .status { margin-top:16px; }
+}
+.what-built .ax-coming { border-top:1px dashed #c9bfae; }
+.what-built .ax-coming .eyebrow { color:var(--gold); }
+.what-built .ax-coming b { color:var(--charcoal); }
+.what-built .ax-coming p:not(.eyebrow) { color:#5f585b; }
+
+/* Discovery Lab: the replay takes the whole view */
+.fg-pair .fg-stat { margin-top:12px !important; font:12.5px/1.55 'JetBrains Mono',monospace !important; color:#cdbf9f !important; }
+@media (min-width:900px) and (min-height:680px) {
+  .fl-view.view { padding-top:22px; padding-bottom:70px; }
+  .fl-view .wrap-wide { max-width:1560px; }
+  .fl-view .fl-frame iframe { height:calc(100svh - 140px); min-height:520px; }
+}
+@media (min-width:900px) and (min-height:680px) and (max-height:860px) {
+  #lotus .lp-total { margin-top:14px !important; }
+  #lotus .lp-total b { font-size:36px; }
+  #lotus h2 { margin-bottom:0; }
+}
+.lp-total { gap:20px !important; }
+@media (min-width:900px) and (min-height:680px) { #lotus.chapter.view { padding-bottom:62px; padding-top:44px; } } @media (min-width:900px) and (min-height:680px) and (max-height:860px) { #lotus.chapter.view { padding-top:30px; } }
+/* header section links + persistent rail */
+nav .nv-m { display:none; }
+@media (max-width:1100px) { nav .nv-s { display:none; } nav .nv-m { display:inline; } }
+.rail { position:fixed; right:18px; top:50%; transform:translateY(-50%); z-index:30; display:flex; flex-direction:column; gap:12px; font-size:12px; transition:opacity .4s; }
+.rail.hide { opacity:0; pointer-events:none; }
+.rail a { position:relative; display:block; width:9px; height:9px; border-radius:50%; border:1px solid #a59a8e; background:transparent; text-decoration:none; transition:background .3s, transform .3s; }
+.rail a[aria-current] { background:var(--gold); border-color:var(--gold); transform:scale(1.25); }
+.rail a span { position:absolute; right:18px; top:50%; transform:translateY(-50%); white-space:nowrap; padding:3px 9px; border-radius:12px; background:var(--plum); color:var(--ivory); font:11px 'JetBrains Mono',monospace; opacity:0; pointer-events:none; transition:opacity .2s; }
+.rail a:hover span, .rail a:focus-visible span { opacity:1; }
+.rail.dark a { border-color:#8f7c88; } .rail.dark a span { background:var(--ivory); color:var(--plum); }
+.rail a[href="#top"] { display:none; }
+@media (max-width:899px) { .rail { display:none; } }

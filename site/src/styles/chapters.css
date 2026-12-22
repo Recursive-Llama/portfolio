@@ -1,0 +1,23 @@
+/* Chapter layout shared by every section of the story */
+.chapter { padding-top:120px; padding-bottom:70px; }
+.chapter h2 { max-width:900px; }
+.chapter-cols { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:64px; margin-top:38px; align-items:start; }
+.chapter .question { margin:0; font-size:clamp(23px,2.4vw,31px); line-height:1.22; letter-spacing:-.02em; }
+.chapter-copy p { margin:0 0 16px; font-size:18px; line-height:1.6; max-width:560px; }
+.chapter-copy p:last-child { margin-bottom:0; }
+.plum-section.chapter { padding-bottom:110px; }
+.plum-section .question { color:#f3ece4; }
+.placeholder { margin-top:46px; padding:34px; border:1px dashed #c9bfae; color:#7b7276; font:12px/1.5 'JetBrains Mono',monospace; text-align:center; }
+.placeholder.dark { border-color:#6d5a67; color:#cbbec6; }
+.method { list-style:none; margin:0; padding:0; }
+.method li { padding:14px 0; border-top:1px solid #d5cec2; font-size:17px; line-height:1.55; }
+.method b, .what-built b { font-weight:600; }
+.what-built li { font-size:18px; line-height:1.5; }
+.what-built code { font:14px 'JetBrains Mono',monospace; background:#ece6da; padding:1px 5px; }
+.status { max-width:840px; margin:26px 0 0; padding:16px 18px; border-left:2px solid var(--gold); background:#efe9dd; font-size:16px; line-height:1.55; }
+.status span { display:block; margin-bottom:4px; color:var(--gold); font:10px 'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.1em; }
+.thread { padding-bottom:40px; }
+@media (max-width: 860px) {
+  .chapter { padding-top:80px; padding-bottom:50px; }
+  .chapter-cols { grid-template-columns:1fr; gap:22px; margin-top:24px; }
+}

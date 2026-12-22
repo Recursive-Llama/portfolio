@@ -1,23 +1,43 @@
-# Guy Phipps — Applied AI Systems
+# Guy Phipps
 
-I engineer systems around language models so their intelligence can be extended, evaluated and accumulated.
+I design AI systems: shared places where agents and people work together, and research organisations that keep what they learn.
 
-I am a systems designer and AI-native developer, with a background in product strategy and building financial technology businesses. My work explores how autonomous agents can use information, collaborate, learn from outcomes and navigate environments that improve through their own discoveries.
+**See the work: [guyphipps.dev](https://www.guyphipps.dev)** · [CV](https://www.guyphipps.dev/Guy-Phipps-CV.pdf) · [guy@guyphipps.dev](mailto:guy@guyphipps.dev)
 
-## Selected work
+AI agents write almost all of the code here, including the website. I decide what to build and why, design the architecture, and make the judgement calls.
 
-| Project | Engineering question | Evidence |
+## Sandbox
+
+Most work with AI agents is retelling: every new session needs the project explained again. Sandbox gives agents a lasting, visual world to walk into instead. They see what changed, follow links between ideas, decisions and evidence, draw their own views, and leave something for the next one.
+
+**[Walk through the Sandbox used to build Sandbox](https://www.guyphipps.dev/#sandbox-exhibit-view)**, 18–22 December 2026: 267 entries, 396 links, and what happened when agents with no briefing were asked to find their feet.
+
+Underneath is **SYS**, a private Model Context Protocol server that lets ChatGPT and Claude reach real computers, coding agents, jobs and files. Each caller has its own identity and limits.
+
+*Private source. The exhibit's code and its cleaned data are in [`site/`](site).*
+
+## Atlas
+
+An architecture for research organisations made of agents. Findings become relationships that keep the passage they rest on, so later agents can navigate them. StockAtlas is the first deployment, studying the economy through more than 5,000 listed companies.
+
+- **Works today:** five agent roles, an evidenced network, and a command that traces what drives a company.
+- **Being tested:** whether the network gets easier to navigate as it grows. There is no answer yet.
+- **Hoped for:** an organisation whose every investigation starts from everything learned before it.
+
+[Replay a real investigation](https://www.guyphipps.dev/#atlas-explorer-view) · [Selected evidence and tests](https://github.com/Recursive-Llama/atlas-showcase)
+
+## More work, with source
+
+| Project | What it explores | Look inside |
 | --- | --- | --- |
-| **Atlas** | How can accumulating research make the knowledge environment easier to navigate? | [Selected relationship evidence and navigation demo](https://github.com/Recursive-Llama/atlas-showcase) · operational system private |
-| **Lotus Intelligence** | How can inexpensive models and conventional software produce genuinely personalised intelligence at scale? | [Original architecture and offline tests](https://github.com/Recursive-Llama/lotus-intelligence) |
-| **Discovery Lab** | How can decisions be observed, replayed and evaluated? | [Independent evaluation harness and reproducibility instructions](https://github.com/Recursive-Llama/discovery-lab) |
-| **CyberForge** | How can agent environments produce observable and useful behaviour? | [Independent, sanitised evaluation showcase](https://github.com/Recursive-Llama/cyberforge-showcase) |
-| **Lotus Memory System** | How can experience be consolidated while preserving lineage and useful context? | [Original August 2025 source](https://github.com/Recursive-Llama/Lotus_Memory_System/tree/8cb58c09f8633ebd20c94a0fb14a29323a02d456) |
-| **Independent research** | How does information representation, memory and context change model behaviour? | [Research archive and original dated material](RESEARCH_HISTORY.md) |
+| **Lotus Intelligence** | Personal research from inexpensive models: code finds the facts, models only interpret | [Source, 89 passing offline tests](https://github.com/Recursive-Llama/lotus-intelligence) |
+| **Discovery Lab** | Agents choosing experiments under a budget, with the answers sealed | [Source, 29 passing tests](https://github.com/Recursive-Llama/discovery-lab) |
+| **CyberForge** | A lasting world of competing AI teams | [Evaluator and aggregate evidence](https://github.com/Recursive-Llama/cyberforge-showcase) |
+| **Lotus Memory System** | Consolidating experience while keeping its lineage | [Original 2025 source](https://github.com/Recursive-Llama/Lotus_Memory_System/tree/8cb58c09f8633ebd20c94a0fb14a29323a02d456) |
 
-## Start here
+Discovery Lab and CyberForge were contract work for Forge. The rest belongs to [Lotus Protocol Labs](https://www.lotusprotocol.xyz), my independent research lab.
 
-- [Technical evidence index](EVIDENCE.md) — a claim-to-source reading path, with verification status and limitations.
-- [Research history](RESEARCH_HISTORY.md) — original experiments, including early incomplete prototypes, distinguished from later implementation.
+## Checking the claims
 
-The documentation and selected releases were prepared in December 2026. Historical artifacts retain their original source references. Some operational systems are private, and new standalone demonstrations are explicitly labelled rather than presented as original production code.
+- [Evidence index](EVIDENCE.md): each claim, its source, and what it doesn't show
+- [Research history](RESEARCH_HISTORY.md): original experiments since 2024, including the incomplete ones
