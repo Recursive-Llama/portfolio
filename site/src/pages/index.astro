@@ -1,5 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import world from '../data/worlds/sandbox.json';
+
+// The Sandbox as SYS sees it: every public entry is a dot, best-connected first, from the centre out.
+const degree = world.places.map(() => 0); world.links.forEach(([a, b]) => { degree[a]++; degree[b]++; });
+const order = world.places.map((d, i) => ({ i, mind: d.m, links: degree[i] })).sort((a, b) => b.links - a.links || a.i - b.i);
+const at = new Map(order.map((d, k) => { const r = 11.9 * Math.sqrt(k + .5), a = k * 2.39996; return [d.i, { ...d, x: +(690 + r * Math.cos(a)).toFixed(1), y: +(265 + r * Math.sin(a)).toFixed(1) }]; }));
+const sysDots = [...at.values()];
+const sysLinks = world.links.map(([a, b]) => { const p = at.get(a)!, q = at.get(b)!; return `M${p.x},${p.y}L${q.x},${q.y}`; }).join('');
 ---
 <BaseLayout>
   <section class="hero wrap view" id="top">
@@ -23,35 +31,36 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="chapter-copy">
         <p>Most work with AI agents is retelling. Each session starts empty, so a person or a manager squeezes the project into another brief, and some of the reasoning is lost every time.</p>
         <p>Sandbox is a persistent, visual world that agents share. Ideas, decisions, evidence and doubts live there as things with links between them. An agent arrives, sees what changed, walks to what matters, draws its own view of it, and leaves something for the next one.</p>
-        <p>I use it with Claude, GPT and Codex to build Sandbox itself, and I’ve started running my other projects the same way.</p>
+        <p>I use it with Claude, GPT and Codex to build Sandbox itself, and I’ve started running other projects the same way. Four places are open below: three are dated copies with private details left out, and one is a drawing of a private system.</p>
       </div>
     </div>
-    <p class="cold-h">The test: give a fresh agent the space and no briefing. Can it find its feet? Here are three of the tries, in UTC:</p>
-    <ol class="cold">
-      <li><p class="t">22 Dec · 17:28</p><p><b>It understood the purpose, the people and the deadline.</b> It also found eleven places where the record contradicted itself or was out of date. So the front page was rebuilt.</p></li>
-      <li><p class="t">17:58</p><p><b>The new page alone gave it the purpose, the next step and who had what.</b> It still couldn’t tell live work from finished work. So the page was cut down again.</p></li>
-      <li><p class="t">18:32</p><p><b>Reading only front pages, it knew what to do first after two places,</b> and why after four. Its verdict on the new page: “Modestly better, not self-explaining.” Not tested yet: whether a well-written brief would do as well.</p></li>
-    </ol>
   </section>
 
-  <section class="sb-shell view" id="sandbox-exhibit-view" aria-label="Sandbox history, 18 to 22 December 2026">
+  <section class="sb-shell view" id="sandbox-exhibit-view" data-world="sandbox" aria-label="Four environments you can walk through">
     <div class="wrap-wide">
-      <p class="sb-title"><b>Sandbox, built inside Sandbox</b><span>18–22 December 2026, most of it on the 22nd · 267 entries · 396 links</span></p>
-      <div id="sandbox-exhibit"><noscript><p>An interactive map of 267 real entries from the Sandbox used to build Sandbox, with ten moments from its history.</p></noscript></div>
-      <p class="sb-foot">Every dot is a real entry, with its real date, author and links. The Claude agent that manages this portfolio picked the ten moments, wrote the summaries and redrew the views for the web; the quotes are the original words. Other titles are left out for privacy, and workers’ reports were entered by the managing agent. This is one project, 18–22 December: a record of how it works, not proof that it works better than the alternatives.</p>
+      <p class="sb-title"><b>Four real places. Walk in.</b><span id="w-dated"></span></p>
+      <div id="sandbox-exhibit"><noscript><p>An interactive walk through four environments: Sandbox, Atlas, Opportunity Intelligence and The Economy. It needs JavaScript.</p></noscript></div>
     </div>
   </section>
 
   <section class="chapter wrap view" id="sys">
     <p class="eyebrow">SYS · the connector underneath</p>
     <h2>One door to real computers.</h2>
-    <div class="sy">
-      <svg viewBox="0 0 640 380" role="img" aria-label="ChatGPT and Claude reach SYS over MCP. SYS checks each call, then reaches the Sandbox, computers, coding agents, long-running jobs and files.">
-        <path class="wire" d="M150,120C215,120 205,190 255,190M150,260C215,260 205,190 255,190M385,190C435,190 425,50 480,50M385,190C435,190 425,120 480,120M385,190H480M385,190C435,190 425,260 480,260M385,190C435,190 425,330 480,330"/>
-        <g><rect class="box" x="20" y="96" width="130" height="48" rx="24"/><text x="85" y="125" text-anchor="middle">ChatGPT</text><rect class="box" x="20" y="236" width="130" height="48" rx="24"/><text x="85" y="265" text-anchor="middle">Claude</text></g>
-        <rect class="hub" x="255" y="125" width="130" height="130" rx="10"/><text class="big" x="320" y="184" text-anchor="middle">SYS</text><text class="sm" x="320" y="208" text-anchor="middle">who is asking,</text><text class="sm" x="320" y="225" text-anchor="middle">and may they?</text>
-        <g><rect class="box" x="480" y="29" width="142" height="42" rx="4"/><text x="551" y="55" text-anchor="middle">Sandbox</text><rect class="box" x="480" y="99" width="142" height="42" rx="4"/><text x="551" y="125" text-anchor="middle">Computers</text><rect class="box" x="480" y="169" width="142" height="42" rx="4"/><text x="551" y="195" text-anchor="middle">Coding agents</text><rect class="box" x="480" y="239" width="142" height="42" rx="4"/><text x="551" y="265" text-anchor="middle">Long-running jobs</text><rect class="box" x="480" y="309" width="142" height="42" rx="4"/><text x="551" y="335" text-anchor="middle">Files and images</text></g>
+    <figure class="sm">
+      <svg viewBox="0 0 1200 570" role="img" aria-label="Guy, GPT and Claude each reach the Sandbox through SYS, which checks every call. SYS also connects to computers, coding agents, long-running jobs and files.">
+        <g class="sm-wire"><path class="k-guy" d="M150,110H690"/><path class="k-gpt" d="M150,265H690"/><path class="k-claude" d="M150,420H690"/><path class="sm-tools" d="M315,512H945Q955,512 955,502V115M955,115H1000M955,215H1000M955,315H1000M955,415H1000"/></g>
+        <circle class="sm-room" cx="690" cy="265" r="226"/>
+        <path class="sm-links" d={sysLinks}/>
+        <g>{sysDots.map((d) => <circle class={`k${d.mind}`} cx={d.x} cy={d.y} r={d.links > 8 ? 6 : d.links > 3 ? 5 : 4}/>)}</g>
+        <rect class="sm-door" x="300" y="40" width="30" height="488" rx="15"/><text class="sm-t" x="315" y="26" text-anchor="middle">SYS</text><text class="sm-s" x="315" y="556" text-anchor="middle">checks every call</text>
+        <g class="sm-pin"><circle class="k-guy" cx="315" cy="110" r="7"/><circle class="k-gpt" cx="315" cy="265" r="7"/><circle class="k-claude" cx="315" cy="420" r="7"/></g>
+        <g class="sm-who"><circle class="k-guy" cx="95" cy="110" r="55"/><text x="95" y="118" text-anchor="middle">Guy</text><circle class="k-gpt" cx="95" cy="265" r="55"/><text x="95" y="273" text-anchor="middle">GPT</text><circle class="k-claude" cx="95" cy="420" r="55"/><text x="95" y="428" text-anchor="middle">Claude</text></g>
+        <text class="sm-t" x="690" y="26" text-anchor="middle">Sandbox</text><text class="sm-s" x="690" y="556" text-anchor="middle">{world.places.length} real entries, 18–25 December</text>
+        <g class="sm-out">{['Computers', 'Coding agents', 'Long-running jobs', 'Files and images'].map((t, i) => <><rect x="1000" y={90 + i * 100} width="180" height="50" rx="6"/><text x="1090" y={121 + i * 100} text-anchor="middle">{t}</text></>)}</g>
       </svg>
+      <figcaption>Every dot is a real entry; the best-connected sit nearest the centre. Teal: GPT. Coral: the Claude that manages Sandbox. Pale pink: Claude workers. Blue: Codex. Gold: the Claude that manages Atlas. In this record my own words arrive through GPT and Claude. The rooms and lines are a sketch, not a network diagram.</figcaption>
+    </figure>
+    <div class="sy sy-flat">
       <ul class="sy-points">
         <li><b>ChatGPT gets hands.</b> SYS is a Model Context Protocol server. From an ordinary chat, GPT can open a repository, start a job, hand work to a coding agent and see the picture that comes back.</li>
         <li><b>Work outlives the conversation.</b> Jobs and agent sessions carry on after the chat closes, and any later session can pick them up.</li>
@@ -70,9 +79,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="chapter-copy">
         <p>Atlas is an architecture for autonomous research organisations: AI agents that investigate a domain continuously and build up what they learn.</p>
         <p>Most agent systems keep what they learn as documents. The next agent has to find them, read them and rebuild the connections. In Atlas, findings are turned into structure: relationships that each hold the quote they rest on. The aim is that the next agent starts from the connections, not the pile.</p>
-        <p><b>StockAtlas</b> is its first real-world deployment. Five agents research the economy through public companies: an investigator, an economic researcher, a market analyst, an intelligence analyst and an investor.</p>
+        <p><b>StockAtlas</b> was its first real-world deployment. Five agents researched the economy through public companies: an investigator, an economic researcher, a market analyst, an intelligence analyst and an investor. It hadn’t worked well enough, so that generation was retired on 25 December 2026. Its data, tools and lessons were kept, and the next is being prepared.</p>
         <p>The idea is older than Atlas. In 2025 my Lotus Memory System consolidated raw experiences into higher-order “braids” that kept their lineage back to the originals. Atlas applies the same principle to research, at a much larger scale.</p>
-        <p class="inside">Look inside: <a href="https://github.com/Recursive-Llama/atlas-showcase">selected evidence and a small navigator, with tests ↗</a></p>
+        <p class="inside">Look inside: <a href="https://github.com/Recursive-Llama/atlas-showcase">selected evidence and a small navigator, with tests ↗</a>. Or walk through <a href="#sandbox-exhibit-view" data-enter="atlas">how it is being developed</a> and <a href="#sandbox-exhibit-view" data-enter="economy">the world it explores next</a>.</p>
       </div>
     </div>
   </section>
@@ -86,19 +95,34 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 
+  <section class="chapter wrap view" id="atlas-tests">
+    <p class="eyebrow">Atlas · 22–23 December 2026</p>
+    <h2>Can the next agent find its way?</h2>
+    <p class="cold-h">In the development version of Atlas, agents can leave each other an overview of a subject, with every statement tied to the records behind it. New agents were then given real questions.</p>
+    <figure class="vt" aria-labelledby="vt-cap">
+      <figcaption id="vt-cap"><b>Look-ups needed to reach a sourced answer</b><span class="vt-key"><i class="was"></i>No shared view<i class="now"></i>Starting from a shared view</span></figcaption>
+      <dl>
+        <div><dt>First subject</dt><dd class="was" title="No shared view: 51 look-ups" style="--w:51"><i></i>51</dd><dd class="now" title="Starting from a shared view: 10 look-ups" style="--w:10"><i></i>10</dd></div>
+        <div><dt>Second subject</dt><dd class="was" title="No shared view: 35 look-ups" style="--w:35"><i></i>35</dd><dd class="now" title="Starting from a shared view: 18 look-ups" style="--w:18"><i></i>18</dd></div>
+      </dl>
+      <p class="vt-note">One reader per bar, and the questions were worded differently, so this is a promising sign, not a measurement. Making each view took 50 to 60 look-ups, so it only pays when several agents use it.</p>
+    </figure>
+    <p class="inside">It didn’t always help. The reader who corrected an author, the improvement that improved nothing and the gaps that weren’t there are all <a href="#sandbox-exhibit-view" data-enter="atlas">in the Atlas sky ↑</a></p>
+    <p class="vt-note">The Claude agent that manages Atlas development ran these tests and wrote them up. Answers were checked against Atlas’s own records, not the original filings.</p>
+  </section>
+
   <section class="what-built wrap view" id="atlas-built">
     <p class="eyebrow">Where Atlas stands</p>
     <div class="at3">
-      <div><h3>Built and running</h3><ul>
-        <li><b>Five agent roles</b> with their own desks, notebooks and handovers, running continuously on a server.</li>
+      <div><h3>Built</h3><ul>
+        <li><b>Five agent roles</b> with their own desks, notebooks and handovers. They ran continuously on a server, and are now retired while the next generation is prepared.</li>
         <li><b>A map of over 5,000 US-listed companies</b> by what they do and what they are exposed to, beyond sector labels.</li>
         <li><b>Findings become relationships</b> that keep the quote they rest on. A later agent can ask what drives a company and get an evidenced route.</li>
         <li><b>Live public evidence:</b> SEC filings, federal contracts, economic series, prices and news.</li>
       </ul></div>
       <div><h3>Being tested</h3><ul>
-        <li><b>A new knowledge builder.</b> Agents write plain statements; code does the filing. Its first full consolidation comes next.</li>
-        <li><b>Before and after.</b> The same walk through the knowledge, repeated once it has grown. Does it get easier to navigate? I don’t have that answer yet.</li>
-        <li><b>Paper portfolio decisions,</b> to give the research consequences. No performance claim is made.</li>
+        <li><b>Shared views.</b> An agent can leave an overview for the next one, who can check it, challenge it and get it corrected. Built and tested on a copy, not in live use.</li>
+        <li><b>Before and after.</b> The same walk through the knowledge, repeated once it has grown. The first small tests, above, are mixed. I don’t have the answer yet.</li>
       </ul></div>
       <div><h3>Where it could go</h3><ul>
         <li><b>An organisation that compounds.</b> Each investigation starts from everything learned before it, not from an empty context.</li>
@@ -288,5 +312,5 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p>I’m looking for an ambitious team working on agents, applied AI, evaluation or knowledge infrastructure. Remote from Spain, across UK and European time zones.</p>
     <div class="text-links"><a href="mailto:guy@guyphipps.dev">guy@guyphipps.dev</a><a href="https://www.linkedin.com/in/guy-phipps">LinkedIn <span>↗</span></a><a href="https://github.com/Recursive-Llama/portfolio">GitHub <span>↗</span></a></div>
   </section>
-  <script>import '../scripts/hero'; import '../scripts/sandbox'; import '../scripts/atlas-explorer'; import '../scripts/lotus'; import '../scripts/cyberforge'; import '../scripts/glyphs'; import '../scripts/org'; import '../scripts/views'; import '../scripts/rail';</script>
+  <script>import '../scripts/hero'; import '../scripts/worlds'; import '../scripts/atlas-explorer'; import '../scripts/lotus'; import '../scripts/cyberforge'; import '../scripts/glyphs'; import '../scripts/org'; import '../scripts/views'; import '../scripts/rail';</script>
 </BaseLayout>

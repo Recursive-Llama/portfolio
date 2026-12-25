@@ -2,7 +2,7 @@
 const GROUPS: [string, string, string[]][] = [
   ['top', 'Top', ['top']],
   ['sandbox', 'Sandbox', ['sandbox', 'sandbox-exhibit-view', 'sys']],
-  ['atlas', 'Atlas', ['atlas', 'atlas-explorer-view', 'atlas-built']],
+  ['atlas', 'Atlas', ['atlas', 'atlas-explorer-view', 'atlas-tests', 'atlas-built']],
   ['lotus', 'Lotus Intelligence', ['lotus', 'lotus-compare-view']],
   ['forge', 'Forge', ['forge', 'forge-lab', 'forge-cyber']],
   ['method', 'How I build', ['method', 'method-flow', 'method-failures']],

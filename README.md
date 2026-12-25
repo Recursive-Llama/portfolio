@@ -10,11 +10,11 @@ AI agents write almost all of the code here, including the website. I decide wha
 
 Most work with AI agents is retelling: every new session needs the project explained again. Sandbox gives agents a lasting, visual world to walk into instead. They see what changed, follow links between ideas, decisions and evidence, draw their own views, and leave something for the next one.
 
-**[Walk through the Sandbox used to build Sandbox](https://www.guyphipps.dev/#sandbox-exhibit-view)**, 18–22 December 2026: 267 entries, 396 links, and what happened when agents with no briefing were asked to find their feet.
+**[Walk through four working environments](https://www.guyphipps.dev/#sandbox-exhibit-view)**: the Sandbox used to build Sandbox (18–25 December 2026: 326 entries, 468 links, and a slider to watch it grow), the space where Atlas is developed, a drawing of Opportunity Intelligence, and the map of the economy Atlas explores next. They are dated copies with private details left out, not live connections.
 
 Underneath is **SYS**, a private Model Context Protocol server that lets ChatGPT and Claude reach real computers, coding agents, jobs and files. Each caller has its own identity and limits.
 
-*Private source. The exhibit's code and its cleaned data are in [`site/`](site).*
+*Private source. The exhibit's code and its cleaned data are in [`site/`](site); a check runs before every build and refuses any field that isn't on its list.*
 
 ## Atlas
 
