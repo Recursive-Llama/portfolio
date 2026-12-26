@@ -14,7 +14,7 @@ views.forEach((v, i) => {
   v.append(b);
 });
 
-const SEL = ['.hero-copy > *', '.eyebrow', 'h2', '.question', '.chapter-copy > p', '.lp-head', '.fg-pair > li', '.org-stats', '.og-bar', '.ap-figs > li', '.fail > li', '.scale > *',
+const SEL = ['.hero-copy > *', '.eyebrow', 'h2', '.question', '.chapter-copy > p', '.lp-head', '.fg-pair > li', '.pj', '.og-lead', '.og-bar', '.ap-figs > li', '.fail > li', '.scale > *',
   '.fv-head > *', '.ax-title', '.what-built li', '.status', '.ax-coming', '.og-lines > li', '.gx-kick', '#gx-title',
   '.gx-intro > p', '.lc-head', '.lc-buyer', '.method li', '.contact .text-links', '.sb-title', '.cold-h', '.cold > li', '.inside', '.sy > *', '.at3 > div', '.plainly'].join(',');
 if (!reduce) views.forEach((v) => {

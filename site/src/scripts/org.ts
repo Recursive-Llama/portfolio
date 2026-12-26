@@ -12,8 +12,8 @@ const STEPS: { who: number[]; leave?: number; sys?: boolean; k: string; t: strin
   { who: [0, 1], leave: 0, k: 'A decision', t: 'I say what a piece of work should become. GPT writes it into the shared space, with the reasons.' },
   { who: [2], leave: 1, k: 'Someone picks it up', t: 'The Claude managing that project finds the decision there, along with everything decided before it. Much less has to be retold.' },
   { who: [2, 3], leave: 3, k: 'It gets built', t: 'The manager plans and builds. When a piece is big enough, coding workers take it on, each with its own scope and tests.' },
-  { who: [4], leave: 2, k: 'It gets challenged', t: 'Two Claude reviewers who have seen none of the work check the words and the code. They find a failed save the story had left out.' },
-  { who: [2, 0], leave: 2, k: 'It’s put right', t: 'The story is corrected and goes live, under approval I had already given. What is still uncertain is written down for whoever comes next.' },
+  { who: [4], leave: 2, k: 'It gets challenged', t: 'Two reviewers who have seen none of the work check the words and the code. They find a failed save the story had left out.' },
+  { who: [2, 0], leave: 2, k: 'It goes live', t: 'The story is corrected and published. The result is the exhibit you can walk through further down this page, and what was learned stays here for whoever comes next.' },
   { who: [], sys: true, k: 'SYS connects it', t: 'Agents reach the space through SYS, my own connector. It also lets them run jobs, move files and start other agents on real computers.' },
 ];
 type Plan = { box: [number, number]; room: [number, number, number, number]; who: P[]; r: number; kinds: P[]; gap: number; sys: [number, number, number]; out: P[]; tag: number };
@@ -25,7 +25,7 @@ function init() {
   root.innerHTML = `<svg class="og-svg" role="img" aria-label="Guy, GPT, the Claude that manages each project, coding workers and independent reviewers all read from and add to one shared space of decisions, knowledge, evidence and views. SYS sits beneath it and connects it to computers, coding agents, jobs and files."></svg>
     <div class="og-bar"><p class="og-cap" aria-live="off"><span class="og-h"></span><span class="og-t"></span></p><button class="og-play" type="button"></button></div>
     <ol class="og-dots">${STEPS.map((s, i) => `<li><button type="button" data-s="${i}">${i + 1}<span> ${s.k}</span></button></li>`).join('')}</ol>
-    <p class="og-foot">The example is real: how the first version of the exhibit further down was made, on 25 December 2026. The manager built that one itself, and both reviewers were Claude, because the other provider had reached its usage limit. Every small dot is a real entry from the space where Sandbox is built, not from this example; which group it’s in, and the lines, are a sketch. Agents don’t all work alike. Some write in the space themselves, and others report through the manager who called them, which is what the dotted lines show.</p>`;
+    <p class="og-foot">Every dot is a real entry from Sandbox’s development, and the animation follows real work: building the exhibit on this page. Agents contribute directly, or through the manager they work with.</p>`;
   const svg = root.querySelector<SVGSVGElement>('svg')!, btn = root.querySelector<HTMLButtonElement>('.og-play')!, cap = root.querySelector<HTMLElement>('.og-cap')!;
   const small = matchMedia('(max-width:767px)'); let plan = WIDE, at = 0, paused = reduce, seen = false, timer = 0, who: SVGElement[] = [], wires: SVGPathElement[] = [], left: SVGElement, sys: SVGElement;
   const spot = (i: number): P => { const s = STEPS[i], [x, y] = plan.kinds[s.leave!], twice = STEPS.slice(0, i).some((q) => q.leave === s.leave); return [x + (twice ? 5 : -3) * plan.gap, y + (twice ? 4 : -2) * plan.gap]; };

@@ -10,7 +10,7 @@ AI agents write almost all of the code here, including the website. I decide wha
 
 Most work with AI agents is retelling: every new session needs the project explained again. Sandbox gives agents a lasting, visual world to walk into instead. They see what changed, follow links between ideas, decisions and evidence, draw their own views, and leave something for the next one.
 
-**[Walk through three working environments](https://www.guyphipps.dev/#sandbox-exhibit-view)**: the Sandbox used to build Sandbox (18–25 December 2026: 326 entries, 468 links, and a slider to watch it grow), the space where Atlas is developed (seen four ways), and a drawing of Opportunity Intelligence. [The map of the economy Atlas explores next](https://www.guyphipps.dev/#economy-view) sits beside the Atlas work, with its first open questions. They are dated copies with private details left out, not live connections.
+**[Walk through three working environments](https://www.guyphipps.dev/#sandbox-exhibit-view)**: the Sandbox used to build Sandbox (18–25 December 2026: 326 entries, 468 links, and a slider to watch it grow), the space where Atlas is developed (seen four ways), and a drawing of Opportunity Intelligence. [The Economy, the world Atlas's researchers explore](https://www.guyphipps.dev/#economy-view) sits beside the Atlas work, with its first open questions. They are dated copies with private details left out, not live connections.
 
 Underneath is **SYS**, a private Model Context Protocol server that lets ChatGPT and Claude reach real computers, coding agents, jobs and files. Each caller has its own identity and limits.
 
@@ -18,11 +18,11 @@ Underneath is **SYS**, a private Model Context Protocol server that lets ChatGPT
 
 ## Atlas
 
-An architecture for research organisations made of agents. Findings become relationships that keep the passage they rest on, so later agents can navigate them. StockAtlas is the first deployment, studying the economy through more than 5,000 listed companies.
+An architecture for research organisations made of agents. Findings become relationships that keep the passage they rest on, so later agents can navigate them. In December 2026 it was rebuilt around its own shared environment, The Economy. StockAtlas is the financial application that will sit on top; its first, five-agent version was retired on 24 December.
 
-- **Works today:** five agent roles, an evidenced network, and a command that traces what drives a company.
-- **Being tested:** whether the network gets easier to navigate as it grows. There is no answer yet.
-- **Hoped for:** an organisation whose every investigation starts from everything learned before it.
+- **Working:** a shared map of the economy drawn from more than 5,000 US-listed companies, a researcher and a research manager who leave their findings in it, and data that refreshes daily.
+- **In development:** longer autonomous running, market maps, and an investor's way in.
+- **Where it's heading:** an organisation whose every investigation starts from everything learned before it.
 
 [Replay a real investigation](https://www.guyphipps.dev/stockatlas-replay/) · [Selected evidence and tests](https://github.com/Recursive-Llama/atlas-showcase)
 
