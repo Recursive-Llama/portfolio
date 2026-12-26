@@ -14,7 +14,6 @@
 .at3 { display:grid; grid-template-columns:repeat(3,1fr); gap:34px; margin-top:36px; }
 .at3 > div { border-top:3px solid var(--plum); padding-top:16px; } .at3 > div:nth-child(2) { border-top-color:var(--gold); } .at3 > div:nth-child(3) { border-top:3px dashed #c9bfae; }
 .at3 h3 { font-size:24px; letter-spacing:-.02em; margin:0 0 6px; } .at3 ul { list-style:none; padding:0; margin:0; } .at3 li, .what-built .at3 li { padding:11px 0; font-size:16px; line-height:1.5; border-top:0; border-bottom:1px solid #e3dccf; } .what-built .at3 li::before { content:none; } .what-built .at3 ul { margin:6px 0 0; }
-.plainly { margin:26px 0 0; padding:18px 20px; border-left:3px solid var(--gold); background:#efe9dd; font-size:18px; line-height:1.55; max-width:900px; }
 
 @media (min-width:900px) and (min-height:680px) {
   .sb-shell.view { padding-top:26px; padding-bottom:64px; }

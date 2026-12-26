@@ -91,15 +91,6 @@
 .ar-sources span, .ar-sources .more { color:#9d8a96; font:10px 'JetBrains Mono',monospace; }
 .ar-rec-text { color:#e4d9de; font-size:13.5px; line-height:1.55; white-space:pre-line; }
 
-/* hero */
-.hero-graphic svg { height:auto; max-height:420px; }
-.hero-edge { fill:none; stroke:var(--gold); stroke-width:1.4; }
-.hero-node circle { fill:var(--plum); }
-.hero-node.company circle { fill:var(--gold); }
-.hero-node.earlier circle { fill:#fff; stroke:var(--plum); stroke-width:1.2; }
-.hero-node text { fill:var(--charcoal); font:12px 'JetBrains Mono',monospace; }
-.hero-node.company text { font-weight:400; fill:var(--plum); }
-.hero-cap { margin:10px 0 0; max-width:340px; color:#7b7276; font:10.5px/1.5 'JetBrains Mono',monospace; }
 
 @media (max-width: 1023px) {
   .ar-body { grid-template-columns:1fr; }
@@ -169,7 +160,6 @@
 .ab-status i.inferred { border-top:1.6px dashed #cbbcc4; }
 .ab-status i.hypothesis { border-top:1.6px dotted #cbbcc4; }
 .hero h1 { font-size:clamp(48px,5.6vw,84px); }
-.hero-node text { font-size:12.5px; }
 /* caption + controls now sit above the stage */
 
 /* ---------- explorer ---------- */
@@ -287,28 +277,13 @@ svg[data-persp=market] .ar-node.company:not(.no-market) .ar-node-label { fill:#f
 .ar-drawer .ar-rel { padding-right:36px; }
 .market-mode .ar-drawer .ar-rel { padding-right:0; }
 
-/* ---------- hero: research that becomes the map ---------- */
-.hero-graphic { border-left:0; padding-left:0; }
-.hx { position:relative; }
-.hx-doc { position:relative; z-index:1; padding:18px 20px 14px; background:#fffdf8; border:1px solid #e3dccf; box-shadow:0 14px 30px rgba(50,32,46,.08); font-size:13.5px; line-height:1.6; color:#4a4346; transition:opacity 1.2s ease, filter 1.2s ease; }
-.hx-doc p { margin:0 0 8px; }
-.hx-doc p:last-child { margin:0; }
-.hx-doc .hx-meta { margin-bottom:10px; color:#746d70; font:10px 'JetBrains Mono',monospace; letter-spacing:.03em; }
-.hx-doc mark { background:transparent; color:inherit; transition:background .6s ease, box-shadow .6s ease; }
-.hx-doc mark.on { background:rgba(166,139,80,.22); box-shadow:0 1.5px 0 var(--gold); }
-.hx-doc.settled { opacity:.88; }
-.hx-map { margin-top:26px; }
-.hero-graphic .hx-svg { display:block; width:100%; height:auto; overflow:visible; }
-.hx-edge { fill:none; stroke:var(--gold); stroke-width:1.8; }
-.hx-head { fill:var(--gold); }
-.hx-node circle { fill:var(--plum); }
-.hx-node.company circle { fill:var(--gold); }
-.hx-node text { fill:var(--charcoal); font:12.5px 'JetBrains Mono',monospace; }
-.hx-node.company text { font-weight:600; }
-.hero-graphic .hx-links { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:2; overflow:visible; }
-.hx-thread { fill:none; stroke:var(--gold); stroke-width:1.2; stroke-dasharray:3 3; }
-.hx-cap { margin:18px 0 0; max-width:420px; color:#8a8285; font:10.5px/1.6 'JetBrains Mono',monospace; opacity:0; transition:opacity .8s ease; }
-.hx-cap.on { opacity:1; }
-.hx-replay { margin-top:8px; padding:0; border:0; background:none; color:var(--gold); font:11px 'JetBrains Mono',monospace; cursor:pointer; }
-.hx-replay { visibility:hidden; }
-.hx-replay.on { visibility:visible; }
+/* ---------- hero: real minds, one shared network, growing on a loop ---------- */
+.hero-graphic { position:relative; min-height:0; aspect-ratio:1090/726; border-left:0; padding-left:0; margin-left:-40px; margin-right:calc(-16px - min(140px, max(0px, (100vw - 1160px) / 2))); }
+.hero-graphic svg { display:block; width:100%; height:auto; overflow:visible; }
+html.js-views .hero-graphic svg { cursor:pointer; } .hm { transition:opacity .9s ease; } .hm.out { opacity:0; }
+.hm-lines path { fill:none; stroke-width:1; vector-effect:non-scaling-stroke; opacity:0; } .hm-lines path.on { opacity:.2; animation:hm-line 1.6s ease-out; } @keyframes hm-line { from { opacity:.85; stroke-width:1.8; } }
+.hm-lines .s0 { stroke:#32202e; } .hm-lines .s1 { stroke:#0f6b66; } .hm-lines .s2 { stroke:#b4522d; } .hm-lines .s3 { stroke:#2450a4; } .hm-lines .s4 { stroke:#7a4a9e; }
+.hm-dot { opacity:0; stroke:var(--ivory); stroke-width:1.6; transform-box:fill-box; transform-origin:center; } .hm-dot.on { opacity:.55; animation:hm-dot .6s ease-out; } .hm-dot.open.on { opacity:1; } @keyframes hm-dot { from { opacity:0; transform:scale(.2); } 50% { opacity:1; transform:scale(1.5); } }
+.hm-name { font-family:'Instrument Sans',sans-serif; font-weight:500; font-style:italic; text-anchor:middle; fill:var(--charcoal); paint-order:stroke; stroke:var(--ivory); stroke-width:.3em; stroke-linejoin:round; opacity:0; } .hm-name.edge { text-anchor:end; } .hm-name.on { opacity:1; transition:opacity .8s; }
+.hm-stop { position:absolute; right:0; bottom:0; padding:8px 14px; border:1px solid var(--plum); border-radius:999px; background:var(--ivory); color:var(--plum); font:14px 'Instrument Sans',sans-serif; } .hm-stop:not(:focus-visible) { opacity:0; pointer-events:none; }
+@media (max-width:767px) { .hero-graphic { margin:44px -8px 0; } }

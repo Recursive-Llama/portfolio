@@ -16,7 +16,7 @@ views.forEach((v, i) => {
 
 const SEL = ['.hero-copy > *', '.eyebrow', 'h2', '.question', '.chapter-copy > p', '.lp-head', '.fg-pair > li', '.pj', '.og-lead', '.og-bar', '.ap-figs > li', '.fail > li', '.scale > *',
   '.fv-head > *', '.ax-title', '.what-built li', '.status', '.ax-coming', '.og-lines > li', '.gx-kick', '#gx-title',
-  '.gx-intro > p', '.lc-head', '.lc-buyer', '.method li', '.contact .text-links', '.sb-title', '.cold-h', '.cold > li', '.inside', '.sy > *', '.at3 > div', '.plainly'].join(',');
+  '.gx-intro > p', '.lc-head', '.lc-buyer', '.method li', '.contact .text-links', '.sb-title', '.cold-h', '.cold > li', '.inside', '.sy > *', '.at3 > div'].join(',');
 if (!reduce) views.forEach((v) => {
   let i = 0;
   v.querySelectorAll<HTMLElement>(SEL).forEach((el) => {
