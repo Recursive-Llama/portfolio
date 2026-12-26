@@ -1,16 +1,17 @@
 // Persistent section rail: one dot per section, current one highlighted.
 const GROUPS: [string, string, string[]][] = [
   ['top', 'Top', ['top']],
-  ['sandbox', 'Sandbox', ['sandbox', 'sandbox-exhibit-view', 'sys']],
-  ['atlas', 'Atlas', ['atlas', 'atlas-explorer-view', 'atlas-tests', 'atlas-built']],
+  ['method', 'How I build', ['method', 'method-flow', 'method-failures']],
+  ['sandbox', 'Sandbox', ['sandbox', 'sandbox-exhibit-view']],
+  ['atlas', 'Atlas', ['atlas', 'economy-view', 'atlas-tests', 'atlas-built']],
+  ['sys', 'SYS', ['sys']],
   ['lotus', 'Lotus Intelligence', ['lotus', 'lotus-compare-view']],
   ['forge', 'Forge', ['forge', 'forge-lab', 'forge-cyber']],
-  ['method', 'How I build', ['method', 'method-flow', 'method-failures']],
   ['apollo', 'Apollo', ['apollo']],
   ['origins', 'Research', ['origins', 'experiment']],
   ['contact', 'Contact', ['contact']],
 ];
-const DARK = new Set(['atlas-explorer-view', 'forge', 'forge-lab', 'forge-cyber']);
+const DARK = new Set(['forge', 'forge-lab', 'forge-cyber']);
 
 function init() {
   const nav = document.createElement('nav');

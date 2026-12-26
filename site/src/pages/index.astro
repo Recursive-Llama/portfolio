@@ -15,64 +15,78 @@ const sysLinks = world.links.map(([a, b]) => { const p = at.get(a)!, q = at.get(
       <p class="eyebrow">Guy Phipps · Applied AI systems &amp; autonomous agents</p>
       <h1>I build the systems around language models.</h1>
       <p class="lede">Shared places where agents and people work together over time. Research organisations that keep what they learn. Environments that show how agents really behave.</p>
-      <div class="text-links"><a href="#sandbox">See the work <span>↓</span></a><a href="/Guy-Phipps-CV.pdf">CV</a><a href="https://github.com/Recursive-Llama/portfolio">GitHub <span>↗</span></a></div>
+      <div class="text-links"><a href="#method">See how it works <span>↓</span></a><a href="/Guy-Phipps-CV.pdf">CV</a><a href="https://github.com/Recursive-Llama/portfolio">GitHub <span>↗</span></a></div>
     </div>
     <div class="hero-graphic" id="hero-graph" aria-label="A chain of relationships from the Atlas knowledge network">
       <noscript><p>Atlas turns research into a network of evidenced relationships that later agents navigate.</p></noscript>
     </div>
   </section>
 
-  <!-- 01 · SANDBOX -->
+  <!-- 01 · HOW I BUILD -->
+  <section class="chapter wrap view" id="method">
+    <p class="eyebrow">01 — How I build</p>
+    <h2>Engineering the system that builds the software.</h2>
+    <div class="chapter-cols">
+      <p class="question">How much can one person build when building, checking and reviewing all run in parallel?</p>
+      <div class="chapter-copy">
+        <p>I run several projects at once. Each has an AI manager and its own room in one shared world, which remembers the decisions, the evidence and the doubts. Coding workers and independent reviewers join when they’re needed.</p>
+        <p>When something fails, the fix goes into the system as a rule, a check or a test, so the next agent doesn’t repeat it. The output isn’t only better software. It’s a better system for building software.</p>
+      </div>
+    </div>
+    <p class="plainly"><b>Plainly:</b> AI agents write almost all of the code, including this site. I decide what to build and why, design the architecture, decide what counts as working, and make the judgement calls.</p>
+    <ul class="org-stats">
+      <li><b>~800</b><span>agent sessions</span></li>
+      <li><b>~5,600</b><span>code changes</span></li>
+      <li><b>~4,800</b><span>test and type-check runs</span></li>
+      <li><b>$40</b><span>a month: two standard subscriptions</span></li>
+    </ul>
+    <p class="org-note">In ten weeks, 8 October to 18 December 2026, counted from the local logs that survive; earlier work in other tools isn’t included.</p>
+  </section>
+
+  <section class="wrap view og-view" id="method-flow" aria-label="How people and agents work together">
+    <div id="org" class="org"><noscript><p>People and agents work around one shared space of decisions, knowledge, evidence and views. SYS connects it to real computers.</p></noscript></div>
+  </section>
+
+  <section class="chapter wrap view" id="method-failures">
+    <p class="eyebrow fail-k">How we fail, and how the system catches it</p>
+    <ul class="fail">
+      <li><b>They get lost in their own work.</b> Long sessions drift. Before a milestone, a reviewer with no history of the session reads only the decisions and the change.</li>
+      <li><b>They mark their own homework generously.</b> Nothing ships on a worker’s account of what it did. The managing agent reads the actual diff and test output, an independent reviewer challenges it, and disagreements come to me.</li>
+      <li><b>The bugs are often in the brief.</b> Four carefully written briefs once carried eight confirmed defects. Every batch of briefs is now challenged before any work starts.</li>
+      <li><b>One model family shares its blind spots.</b> Reviews go to a different provider whenever one is available. When two independent reviewers disagree, that marks exactly where human judgement is needed.</li>
+      <li><b>They need to be told they can disagree.</b> Every brief requires the worker to argue against it, and every objection gets an explicit decision.</li>
+      <li><b>Anything that reads the web can be hijacked.</b> In my coding setup, web research goes to agents that can’t run commands.</li>
+    </ul>
+    <div class="scale">
+      <p class="question">The scarce resource is attention, not tokens.</p>
+      <p>Cheap models for lookups, strong ones for judgement, context the cache can reuse, usage tracked per provider: that is how ten weeks of this ran on $40 a month. With a company’s resources, the limit moves from money to the person directing the work. So the measure I optimise is verified, useful work per hour of human attention. People decide objectives, trade-offs and disagreements between reviewers.</p>
+    </div>
+  </section>
+
+  <!-- 02 · SANDBOX -->
   <section class="chapter wrap view" id="sandbox">
-    <p class="eyebrow">01 — Sandbox · 2026 – present</p>
+    <p class="eyebrow">02 — Sandbox · 2026 – present</p>
     <h2>A place where minds can work together.</h2>
     <div class="chapter-cols">
       <p class="question">What if, instead of explaining the project to every new agent, you gave them somewhere to walk into?</p>
       <div class="chapter-copy">
         <p>Most work with AI agents is retelling. Each session starts empty, so a person or a manager squeezes the project into another brief, and some of the reasoning is lost every time.</p>
         <p>Sandbox is a persistent, visual world that agents share. Ideas, decisions, evidence and doubts live there as things with links between them. An agent arrives, sees what changed, walks to what matters, draws its own view of it, and leaves something for the next one.</p>
-        <p>I use it with Claude, GPT and Codex to build Sandbox itself, and I’ve started running other projects the same way. Four places are open below: three are dated copies with private details left out, and one is a drawing of a private system.</p>
+        <p>I use it with Claude, GPT and Codex to build Sandbox itself, and I’ve started running other projects the same way. Three places are open below: two are dated copies with private details left out, and one is a drawing of a private system.</p>
       </div>
     </div>
   </section>
 
-  <section class="sb-shell view" id="sandbox-exhibit-view" data-world="sandbox" aria-label="Four environments you can walk through">
+  <section class="sb-shell view" id="sandbox-exhibit-view" data-world="sandbox" aria-label="Three environments you can walk through">
     <div class="wrap-wide">
-      <p class="sb-title"><b>Four real places. Walk in.</b><span id="w-dated"></span></p>
-      <div id="sandbox-exhibit"><noscript><p>An interactive walk through four environments: Sandbox, Atlas, Opportunity Intelligence and The Economy. It needs JavaScript.</p></noscript></div>
+      <p class="sb-title"><b>Three real places. Walk in.</b><span class="w-dated"></span></p>
+      <div id="sandbox-exhibit"><noscript><p>An interactive walk through three environments: Sandbox, Atlas development and Opportunity Intelligence. It needs JavaScript.</p></noscript></div>
     </div>
   </section>
 
-  <section class="chapter wrap view" id="sys">
-    <p class="eyebrow">SYS · the connector underneath</p>
-    <h2>One door to real computers.</h2>
-    <figure class="sm">
-      <svg viewBox="0 0 1200 570" role="img" aria-label="Guy, GPT and Claude each reach the Sandbox through SYS, which checks every call. SYS also connects to computers, coding agents, long-running jobs and files.">
-        <g class="sm-wire"><path class="k-guy" d="M150,110H690"/><path class="k-gpt" d="M150,265H690"/><path class="k-claude" d="M150,420H690"/><path class="sm-tools" d="M315,512H945Q955,512 955,502V115M955,115H1000M955,215H1000M955,315H1000M955,415H1000"/></g>
-        <circle class="sm-room" cx="690" cy="265" r="226"/>
-        <path class="sm-links" d={sysLinks}/>
-        <g>{sysDots.map((d) => <circle class={`k${d.mind}`} cx={d.x} cy={d.y} r={d.links > 8 ? 6 : d.links > 3 ? 5 : 4}/>)}</g>
-        <rect class="sm-door" x="300" y="40" width="30" height="488" rx="15"/><text class="sm-t" x="315" y="26" text-anchor="middle">SYS</text><text class="sm-s" x="315" y="556" text-anchor="middle">checks every call</text>
-        <g class="sm-pin"><circle class="k-guy" cx="315" cy="110" r="7"/><circle class="k-gpt" cx="315" cy="265" r="7"/><circle class="k-claude" cx="315" cy="420" r="7"/></g>
-        <g class="sm-who"><circle class="k-guy" cx="95" cy="110" r="55"/><text x="95" y="118" text-anchor="middle">Guy</text><circle class="k-gpt" cx="95" cy="265" r="55"/><text x="95" y="273" text-anchor="middle">GPT</text><circle class="k-claude" cx="95" cy="420" r="55"/><text x="95" y="428" text-anchor="middle">Claude</text></g>
-        <text class="sm-t" x="690" y="26" text-anchor="middle">Sandbox</text><text class="sm-s" x="690" y="556" text-anchor="middle">{world.places.length} real entries, 18–25 December</text>
-        <g class="sm-out">{['Computers', 'Coding agents', 'Long-running jobs', 'Files and images'].map((t, i) => <><rect x="1000" y={90 + i * 100} width="180" height="50" rx="6"/><text x="1090" y={121 + i * 100} text-anchor="middle">{t}</text></>)}</g>
-      </svg>
-      <figcaption>Every dot is a real entry; the best-connected sit nearest the centre. Teal: GPT. Coral: the Claude that manages Sandbox. Pale pink: Claude workers. Blue: Codex. Gold: the Claude that manages Atlas. In this record my own words arrive through GPT and Claude. The rooms and lines are a sketch, not a network diagram.</figcaption>
-    </figure>
-    <div class="sy sy-flat">
-      <ul class="sy-points">
-        <li><b>ChatGPT gets hands.</b> SYS is a Model Context Protocol server. From an ordinary chat, GPT can open a repository, start a job, hand work to a coding agent and see the picture that comes back.</li>
-        <li><b>Work outlives the conversation.</b> Jobs and agent sessions carry on after the chat closes, and any later session can pick them up.</li>
-        <li><b>Every call is checked.</b> Each caller has its own identity and limits, and the decision is logged. A visiting manager can add a note to the main project, for example, but is refused if it tries to change someone else’s.</li>
-        <li><b>It is plumbing, on purpose.</b> A private connector for a few computers and about 35 tools. Sandbox is the idea; SYS lets it touch the world.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 02 · ATLAS -->
+  <!-- 03 · ATLAS -->
   <section class="chapter wrap view" id="atlas">
-    <p class="eyebrow">02 — Atlas · 2026 – present</p>
+    <p class="eyebrow">03 — Atlas · 2026 – present</p>
     <h2>Research that becomes the map.</h2>
     <div class="chapter-cols">
       <p class="question">How do you make a system easier to navigate as its knowledge grows, rather than harder?</p>
@@ -81,24 +95,22 @@ const sysLinks = world.links.map(([a, b]) => { const p = at.get(a)!, q = at.get(
         <p>Most agent systems keep what they learn as documents. The next agent has to find them, read them and rebuild the connections. In Atlas, findings are turned into structure: relationships that each hold the quote they rest on. The aim is that the next agent starts from the connections, not the pile.</p>
         <p><b>StockAtlas</b> was its first real-world deployment. Five agents researched the economy through public companies: an investigator, an economic researcher, a market analyst, an intelligence analyst and an investor. It hadn’t worked well enough, so that generation was retired on 25 December 2026. Its data, tools and lessons were kept, and the next is being prepared.</p>
         <p>The idea is older than Atlas. In 2025 my Lotus Memory System consolidated raw experiences into higher-order “braids” that kept their lineage back to the originals. Atlas applies the same principle to research, at a much larger scale.</p>
-        <p class="inside">Look inside: <a href="https://github.com/Recursive-Llama/atlas-showcase">selected evidence and a small navigator, with tests ↗</a>. Or walk through <a href="#sandbox-exhibit-view" data-enter="atlas">how it is being developed</a> and <a href="#sandbox-exhibit-view" data-enter="economy">the world it explores next</a>.</p>
+        <p class="inside">Look inside: <a href="https://github.com/Recursive-Llama/atlas-showcase">selected evidence and a small navigator, with tests ↗</a>. Or walk through <a href="#sandbox-exhibit-view" data-enter="atlas">how it is being developed</a> and, below, <a href="#economy-view" data-enter="economy">the world it explores next</a>. The first generation’s work is kept as it was: <a id="atlas-explorer-view" href="/stockatlas-replay/">one real investigation, replayed</a>.</p>
       </div>
     </div>
   </section>
 
-  <section class="atlas-shell view" id="atlas-explorer-view" aria-label="One real investigation, replayed">
+  <section class="sb-shell view" id="economy-view" data-world="economy" aria-label="The Economy, a map you can explore">
     <div class="wrap-wide">
-      <p class="ax-title"><b>One real investigation, replayed</b><span>StockAtlas · 16 Dec 2026 · real records, shortened to extracts · summaries are ours</span></p>
-      <div id="atlas-explorer" class="atlas-replay ax">
-        <noscript><p>An interactive replay of a real StockAtlas investigation: research records become relationships in a knowledge network that later agents navigate.</p></noscript>
-      </div>
+      <p class="sb-title"><b>The Economy: from a map to a question.</b><span class="w-dated"></span></p>
+      <div id="economy-exhibit"><noscript><p>An interactive map of the economy: its areas, the activities in each, the routes a researcher has recorded between them, and the first open questions. It needs JavaScript.</p></noscript></div>
     </div>
   </section>
 
   <section class="chapter wrap view" id="atlas-tests">
     <p class="eyebrow">Atlas · 22–23 December 2026</p>
     <h2>Can the next agent find its way?</h2>
-    <p class="cold-h">In the development version of Atlas, agents can leave each other an overview of a subject, with every statement tied to the records behind it. New agents were then given real questions.</p>
+    <p class="cold-h">In the development version of Atlas, agents can leave each other an overview of a subject, with every statement tied to the records behind it. New agents were then given real questions. It’s the idea behind Sandbox put to work on research: one agent’s understanding becomes a place the next one can start from.</p>
     <figure class="vt" aria-labelledby="vt-cap">
       <figcaption id="vt-cap"><b>Look-ups needed to reach a sourced answer</b><span class="vt-key"><i class="was"></i>No shared view<i class="now"></i>Starting from a shared view</span></figcaption>
       <dl>
@@ -132,9 +144,37 @@ const sysLinks = world.links.map(([a, b]) => { const p = at.get(a)!, q = at.get(
     </div>
   </section>
 
-  <!-- 02 · LOTUS INTELLIGENCE -->
+  <!-- SYS -->
+  <section class="chapter wrap view" id="sys">
+    <p class="eyebrow">SYS · the connector underneath</p>
+    <h2>One door to real computers.</h2>
+    <figure class="sm">
+      <svg viewBox="0 0 1200 570" role="img" aria-label="Guy, GPT and Claude each reach the Sandbox through SYS, which checks every call. SYS also connects to computers, coding agents, long-running jobs and files.">
+        <g class="sm-wire"><path class="k-guy" d="M150,110H690"/><path class="k-gpt" d="M150,265H690"/><path class="k-claude" d="M150,420H690"/><path class="sm-tools" d="M315,512H945Q955,512 955,502V115M955,115H1000M955,215H1000M955,315H1000M955,415H1000"/></g>
+        <circle class="sm-room" cx="690" cy="265" r="226"/>
+        <path class="sm-links" d={sysLinks}/>
+        <g>{sysDots.map((d) => <circle class={`k${d.mind}`} cx={d.x} cy={d.y} r={d.links > 8 ? 6 : d.links > 3 ? 5 : 4}/>)}</g>
+        <rect class="sm-door" x="300" y="40" width="30" height="488" rx="15"/><text class="sm-t" x="315" y="26" text-anchor="middle">SYS</text><text class="sm-s" x="315" y="556" text-anchor="middle">checks every call</text>
+        <g class="sm-pin"><circle class="k-guy" cx="315" cy="110" r="7"/><circle class="k-gpt" cx="315" cy="265" r="7"/><circle class="k-claude" cx="315" cy="420" r="7"/></g>
+        <g class="sm-who"><circle class="k-guy" cx="95" cy="110" r="55"/><text x="95" y="118" text-anchor="middle">Guy</text><circle class="k-gpt" cx="95" cy="265" r="55"/><text x="95" y="273" text-anchor="middle">GPT</text><circle class="k-claude" cx="95" cy="420" r="55"/><text x="95" y="428" text-anchor="middle">Claude</text></g>
+        <text class="sm-t" x="690" y="26" text-anchor="middle">Sandbox</text><text class="sm-s" x="690" y="556" text-anchor="middle">{world.places.length} real entries, 18–25 December</text>
+        <g class="sm-out">{['Computers', 'Coding agents', 'Long-running jobs', 'Files and images'].map((t, i) => <><rect x="1000" y={90 + i * 100} width="180" height="50" rx="6"/><text x="1090" y={121 + i * 100} text-anchor="middle">{t}</text></>)}</g>
+      </svg>
+      <figcaption>Every dot is a real entry; the best-connected sit nearest the centre. Teal: GPT. Coral: the Claude that manages Sandbox. Pale pink: Claude workers. Blue: Codex. Gold: the Claude that manages Atlas. In this record my own words arrive through GPT and Claude. The rooms and lines are a sketch, not a network diagram.</figcaption>
+    </figure>
+    <div class="sy sy-flat">
+      <ul class="sy-points">
+        <li><b>ChatGPT gets hands.</b> SYS is a Model Context Protocol server. From an ordinary chat, GPT can open a repository, start a job, hand work to a coding agent and see the picture that comes back.</li>
+        <li><b>Work outlives the conversation.</b> Jobs and agent sessions carry on after the chat closes, and any later session can pick them up.</li>
+        <li><b>Every call is checked.</b> Each caller has its own identity and limits, and the decision is logged. A visiting manager can add a note to the main project, for example, but is refused if it tries to change someone else’s.</li>
+        <li><b>It is plumbing, on purpose.</b> A private connector for a few computers and about 35 tools. Sandbox is the idea; SYS lets it touch the world.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 · LOTUS INTELLIGENCE -->
   <section class="chapter wrap view" id="lotus">
-    <p class="eyebrow">03 — Lotus Intelligence · 2026</p>
+    <p class="eyebrow">04 — Lotus Intelligence · 2026</p>
     <h2>Intelligence that is personal.</h2>
     <div class="chapter-cols">
       <p class="question">Can inexpensive models, used carefully alongside ordinary software, produce research a consultant would charge for?</p>
@@ -175,10 +215,10 @@ const sysLinks = world.links.map(([a, b]) => { const p = at.get(a)!, q = at.get(
     <p class="lc-foot"><a href="https://www.lotusintelligence.co.uk/">lotusintelligence.co.uk <span>↗</span></a> · <a href="https://github.com/Recursive-Llama/lotus-intelligence">Source and 89 offline tests ↗</a></p>
   </section>
 
-  <!-- 03 · FORGE -->
+  <!-- 05 · FORGE -->
   <section class="chapter plum-section view" id="forge">
     <div class="wrap">
-      <p class="eyebrow">04 — Forge · Discovery Lab &amp; CyberForge · 2026</p>
+      <p class="eyebrow">05 — Forge · Discovery Lab &amp; CyberForge · 2026</p>
       <h2>Environments that reveal how agents behave.</h2>
       <div class="chapter-cols">
         <p class="question">How do you build environments that both develop and reveal what autonomous agents can do?</p>
@@ -213,48 +253,7 @@ const sysLinks = world.links.map(([a, b]) => { const p = at.get(a)!, q = at.get(
     </div>
   </section>
 
-  <!-- 04 · HOW I BUILD -->
-  <section class="chapter wrap view" id="method">
-    <p class="eyebrow">05 — How I build</p>
-    <h2>Engineering the system that builds the software.</h2>
-    <div class="chapter-cols">
-      <p class="question">How much can one person build when building, checking and reviewing all run in parallel?</p>
-      <div class="chapter-copy">
-        <p>I run several workstreams at once, each through a management agent that briefs specialist agents from different providers. Independent reviewers challenge both the plan and the result. </p>
-        <p>When something fails, the fix goes into the system as a rule, a check or a test, so the next agent doesn’t repeat it. The output isn’t only better software. It’s a better system for building software.</p>
-      </div>
-    </div>
-    <p class="plainly"><b>Plainly:</b> AI agents write almost all of the code, including this site. I decide what to build and why, design the architecture, decide what counts as working, and make the judgement calls.</p>
-    <ul class="org-stats">
-      <li><b>~800</b><span>agent sessions</span></li>
-      <li><b>~5,600</b><span>code changes</span></li>
-      <li><b>~4,800</b><span>test and type-check runs</span></li>
-      <li><b>$40</b><span>a month: two standard subscriptions</span></li>
-    </ul>
-    <p class="org-note">In ten weeks, 8 October to 18 December 2026, counted from the local logs that survive; earlier work in other tools isn’t included.</p>
-  </section>
-
-  <section class="wrap view og-view" id="method-flow" aria-label="How the agent organisation works">
-    <div id="org" class="org"><noscript><p>A management agent directs parallel worker agents from different providers through a loop of brief, challenge, build, cross-review and read-back.</p></noscript></div>
-  </section>
-
-  <section class="chapter wrap view" id="method-failures">
-    <p class="eyebrow fail-k">How agents fail, and how the system catches it</p>
-    <ul class="fail">
-      <li><b>They get lost in their own work.</b> Long sessions drift. Before a milestone, a reviewer with no history of the session reads only the decisions and the change.</li>
-      <li><b>They mark their own homework generously.</b> Nothing ships on a worker’s account of what it did. The managing agent reads the actual diff and test output, a reviewer from another provider challenges it, and disagreements come to me.</li>
-      <li><b>The bugs are often in the brief.</b> Four carefully written briefs once carried eight confirmed defects. Every batch of briefs is now challenged before any work starts.</li>
-      <li><b>One model family shares its blind spots.</b> Reviews go to a different provider. When two independent reviewers disagree, that marks exactly where human judgement is needed.</li>
-      <li><b>They need to be told they can disagree.</b> Every brief requires the worker to argue against it, and every objection gets an explicit decision.</li>
-      <li><b>Anything that reads the web can be hijacked.</b> In my coding setup, web research goes to agents that can’t run commands.</li>
-    </ul>
-    <div class="scale">
-      <p class="question">The scarce resource is attention, not tokens.</p>
-      <p>Cheap models for lookups, strong ones for judgement, context the cache can reuse, usage tracked per provider: that is how ten weeks of this ran on $40 a month. With a company’s resources, the limit moves from money to the person directing the work. So the measure I optimise is verified, useful work per hour of human attention. People decide objectives, trade-offs and disagreements between reviewers.</p>
-    </div>
-  </section>
-
-  <!-- 05 · APOLLO -->
+  <!-- 06 · APOLLO -->
   <section class="chapter wrap view" id="apollo">
     <p class="eyebrow">06 — Apollo · Co-founder &amp; COO · 2021 – 2024</p>
     <h2>Building and running a technology business.</h2>
@@ -276,7 +275,7 @@ const sysLinks = world.links.map(([a, b]) => { const p = at.get(a)!, q = at.get(
     </div>
   </section>
 
-  <!-- 06 · LOTUS PROTOCOL LABS + EXPERIMENT -->
+  <!-- 07 · LOTUS PROTOCOL LABS + EXPERIMENT -->
   <section class="chapter wrap view" id="origins">
     <p class="eyebrow">07 — Independent AI research · 2024 – 2025</p>
     <h2>Where the questions started.</h2>
@@ -312,5 +311,5 @@ const sysLinks = world.links.map(([a, b]) => { const p = at.get(a)!, q = at.get(
     <p>I’m looking for an ambitious team working on agents, applied AI, evaluation or knowledge infrastructure. Remote from Spain, across UK and European time zones.</p>
     <div class="text-links"><a href="mailto:guy@guyphipps.dev">guy@guyphipps.dev</a><a href="https://www.linkedin.com/in/guy-phipps">LinkedIn <span>↗</span></a><a href="https://github.com/Recursive-Llama/portfolio">GitHub <span>↗</span></a></div>
   </section>
-  <script>import '../scripts/hero'; import '../scripts/worlds'; import '../scripts/atlas-explorer'; import '../scripts/lotus'; import '../scripts/cyberforge'; import '../scripts/glyphs'; import '../scripts/org'; import '../scripts/views'; import '../scripts/rail';</script>
+  <script>import '../scripts/hero'; import '../scripts/worlds'; import '../scripts/lotus'; import '../scripts/cyberforge'; import '../scripts/glyphs'; import '../scripts/org'; import '../scripts/views'; import '../scripts/rail';</script>
 </BaseLayout>

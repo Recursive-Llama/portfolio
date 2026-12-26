@@ -1,168 +1,72 @@
-// How I build: one task through one workstream, then zoom out to the organisation.
-const NS = 'http://www.w3.org/2000/svg';
-const sv = (tag: string, a: Record<string, string | number> = {}, text?: string) => {
-  const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (text != null) e.textContent = text; return e;
-};
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+// How I build: people and agents around one shared place, and a real piece of work passing through it.
+import SB from '../data/worlds/sandbox.json';
+const NS = 'http://www.w3.org/2000/svg', reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+type P = [number, number];
+const sv = (tag: string, a: Record<string, string | number>, to?: Element, text?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (text != null) e.textContent = text; to?.append(e); return e; };
 
-const ME = { x: 60, y: 280 };
-const LEAD_X = 192;
-const STREAMS = [
-  { name: 'FORGE', y: 110, workers: ['Luna', 'Terra', 'Claude'] },
-  { name: 'ATLAS', y: 280, workers: ['Terra', 'Terra', 'Claude'] },
-  { name: 'THIS SITE', y: 450, workers: ['Terra', 'Luna', 'Claude'] },
+const WHO = [['Guy', 'direction, judgement'], ['GPT', 'leads and researches'], ['Claude', 'manages each project'], ['Coding workers', 'Claude and Codex'], ['Reviewers', 'arrive with no history']];
+const KINDS: [string, string[]][] = [['Decisions', ['Decision']], ['Knowledge', ['Lesson', 'Idea', 'Question']], ['Evidence', ['Evidence', 'Work', 'Review']], ['Views', ['Picture']]];
+const OUT = ['Computers', 'Coding agents', 'Jobs', 'Files'];
+// each step: who acts, what they leave (a kind, or nothing), and what is said
+const STEPS: { who: number[]; leave?: number; sys?: boolean; k: string; t: string }[] = [
+  { who: [0, 1], leave: 0, k: 'A decision', t: 'I say what a piece of work should become. GPT writes it into the shared space, with the reasons.' },
+  { who: [2], leave: 1, k: 'Someone picks it up', t: 'The Claude managing that project finds the decision there, along with everything decided before it. Much less has to be retold.' },
+  { who: [2, 3], leave: 3, k: 'It gets built', t: 'The manager plans and builds. When a piece is big enough, coding workers take it on, each with its own scope and tests.' },
+  { who: [4], leave: 2, k: 'It gets challenged', t: 'Two Claude reviewers who have seen none of the work check the words and the code. They find a failed save the story had left out.' },
+  { who: [2, 0], leave: 2, k: 'It’s put right', t: 'The story is corrected and goes live, under approval I had already given. What is still uncertain is written down for whoever comes next.' },
+  { who: [], sys: true, k: 'SYS connects it', t: 'Agents reach the space through SYS, my own connector. It also lets them run jobs, move files and start other agents on real computers.' },
 ];
-const FOCUS = 1;
-const MGR_X = 332, RING_X = 502, R = 60, CHIP_X = 598;
-const SH_X = 834;
-const STATIONS = ['Brief', 'Challenge', 'Build', 'Cross-review', 'Read-back'];
-const ANG = STATIONS.map((_, i) => -90 + i * 72);
-const pt = (cy: number, deg: number, r = R) => ({ x: RING_X + r * Math.cos((deg * Math.PI) / 180), y: cy + r * Math.sin((deg * Math.PI) / 180) });
-
-const STEP_CAP: [string, string][] = [
-  ['Me', 'I set the objective and make the judgement calls.'],
-  ['Lead agent', 'A lead agent takes it on and hands it to the right workstream.'],
-  ['1 · Brief', 'That workstream’s manager writes a brief: what to build, which files, which tests, when to stop.'],
-  ['2 · Challenge', 'Before any work starts, a model from another family attacks the brief. Spec bugs are cheapest here.'],
-  ['3 · Build', 'Workers build in parallel, each inside its own scope.'],
-  ['4 · Cross-review', 'A different provider reviews the change and is required to argue against it.'],
-  ['5 · Read-back', 'The manager reads the actual diff and test output, never the worker’s summary of it.'],
-  ['Done', 'Merged. The next task is already being briefed.'],
-];
-const ZOOM_CAPS: [string, string][] = [
-  ['Zoom out', 'That was one workstream. Several run at once, each with its own manager and loop.'],
-  ['Shared state', 'They share decisions, rules and findings, not each other’s conversation histories.'],
-  ['Failures become rules', 'Every failure becomes a rule that the next agent meets.'],
-];
-const RULES = [
-  'Four briefs carried eight defects → every batch of briefs is now challenged first',
-  'Web pages can carry hidden instructions → agents that read them get no keys to act',
-  'A worker blamed a login for its own mistake → the rule now says how to check first',
-  'Long sessions drift → before milestones, a reviewer with no history reads only the decisions and the diff',
-];
-
-const VB_OUT = [0, 0, 1020, 600];
-const VB_IN = [4, 62, 750, 441];
-
-function box(parent: Element, x: number, y: number, w: number, h: number, title: string, sub: string, cls: string) {
-  const g = sv('g', { class: `og-node ${cls}` }); parent.append(g);
-  g.append(sv('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 7, class: `og-box ${cls}` }));
-  g.append(sv('text', { x, y: y - 2, 'text-anchor': 'middle', class: `og-bt ${cls}` }, title));
-  g.append(sv('text', { x, y: y + 10, 'text-anchor': 'middle', class: `og-bs ${cls}` }, sub));
-  return g;
-}
-
-function build(svg: SVGSVGElement) {
-  const links = sv('g', { class: 'og-links' });
-  const shared = sv('g', { class: 'og-shared' });
-  const band = sv('g', { class: 'og-band' });
-  svg.append(links, shared, band);
-  STREAMS.forEach((s, i) => {
-    const focus = i === FOCUS;
-    const g = sv('g', { class: `og-stream ${focus ? 'focus' : 'sib'}` }) as SVGGElement;
-    links.append(sv('path', { d: `M ${LEAD_X + 56} ${ME.y} C ${LEAD_X + 86} ${ME.y}, ${MGR_X - 90} ${s.y}, ${MGR_X - 60} ${s.y}`, class: `og-link ${focus ? '' : 'og-sibl'}` }));
-    g.append(sv('text', { x: MGR_X - 60, y: s.y - 28, class: 'og-name' }, s.name));
-    box(g, MGR_X, s.y, 120, 40, 'Manager agent', 'plans · briefs · decides', 'mgr');
-    g.append(sv('path', { d: `M ${MGR_X + 60} ${s.y} L ${RING_X - R} ${s.y}`, class: 'og-link' }));
-    g.append(sv('circle', { cx: RING_X, cy: s.y, r: R, class: 'og-ring' }));
-    ANG.forEach((a, k) => {
-      const p = pt(s.y, a);
-      g.append(sv('circle', { cx: p.x, cy: p.y, r: 4.2, class: 'og-st', 'data-k': k }));
-      if (focus) {
-        const c = Math.cos((a * Math.PI) / 180), q = pt(s.y, a, R + 11);
-        g.append(sv('text', { x: q.x, y: q.y + (a === -90 ? -3 : Math.sin((a * Math.PI) / 180) > 0.5 ? 10 : a === -90 ? 4 : -9), 'text-anchor': c > 0.2 ? 'start' : c < -0.2 ? 'end' : 'middle', class: 'og-sl', 'data-k': k }, STATIONS[k]));
-      }
-    });
-    g.append(sv('path', { d: `M ${RING_X + R} ${s.y} L ${CHIP_X - 4} ${s.y}`, class: 'og-link' }));
-    s.workers.forEach((w, k) => {
-      const x = CHIP_X + k * 42;
-      g.append(sv('rect', { x, y: s.y - 15, width: 36, height: 30, rx: 5, class: 'og-chip' }));
-      g.append(sv('text', { x: x + 18, y: s.y + 3, 'text-anchor': 'middle', class: 'og-cl' }, w));
-    });
-    g.append(sv('path', { d: `M ${CHIP_X + 124} ${s.y} L ${SH_X} ${s.y}`, class: 'og-link og-shl-link' }));
-    if (!reduce) {
-      const d = sv('circle', { r: 2.6, class: 'og-pulse' });
-      d.append(sv('animateMotion', { dur: `${5 + i}s`, repeatCount: 'indefinite', path: `M ${RING_X} ${s.y - R} a ${R} ${R} 0 1 1 -0.01 0`, begin: `${-i * 1.3}s` }));
-      g.append(d);
-      const f = sv('circle', { r: 2.2, class: 'og-pulse og-fl' });
-      f.append(sv('animateMotion', { dur: '3.2s', repeatCount: 'indefinite', path: `M ${CHIP_X + 124} ${s.y} L ${SH_X} ${s.y}`, begin: `${-i}s` }));
-      g.append(f);
-    }
-    svg.append(g);
-  });
-  svg.insertBefore(sv('path', { d: `M ${ME.x + 50} ${ME.y} L ${LEAD_X - 56} ${ME.y}`, class: 'og-link' }), svg.firstChild);
-  box(svg, ME.x, ME.y, 100, 40, 'Me', 'objectives · judgement', 'me');
-  box(svg, LEAD_X, ME.y, 112, 40, 'Lead agent', 'coordinates · reports', 'mgr lead');
-  shared.append(sv('rect', { x: SH_X, y: 72, width: 168, height: 416, rx: 8, class: 'og-shbox' }));
-  shared.append(sv('text', { x: SH_X + 16, y: 98, class: 'og-name' }, 'SHARED STATE'));
-  ['Decision ledgers', 'Project rules', 'Status and plans', 'Test suites', 'Briefs and reviews'].forEach((t, k) =>
-    shared.append(sv('text', { x: SH_X + 16, y: 132 + k * 26, class: 'og-shl' }, t)));
-  shared.append(sv('text', { x: SH_X + 16, y: 462, class: 'og-shn' }, 'New agents start here,'));
-  shared.append(sv('text', { x: SH_X + 16, y: 476, class: 'og-shn' }, 'not from old chats.'));
-  band.append(sv('rect', { x: 10, y: 518, width: 992, height: 52, rx: 8, class: 'og-bandbox' }));
-  band.append(sv('text', { x: 28, y: 538, class: 'og-name' }, 'FAILURES BECOME RULES'));
-  const rule = sv('text', { x: 28, y: 557, class: 'og-rule in' }, RULES[0]);
-  band.append(rule);
-  return { rule };
-}
+type Plan = { box: [number, number]; room: [number, number, number, number]; who: P[]; r: number; kinds: P[]; gap: number; sys: [number, number, number]; out: P[]; tag: number };
+const WIDE: Plan = { box: [1200, 620], room: [600, 238, 300, 214], who: [[118, 128], [118, 350], [1060, 86], [1086, 240], [1060, 394]], r: 46, kinds: [[492, 142], [686, 160], [540, 316], [748, 318]], gap: 6.1, sys: [180, 500, 840], out: [[300, 584], [500, 584], [700, 584], [900, 584]], tag: 0 };
+const TALL: Plan = { box: [390, 700], room: [195, 292, 180, 150], who: [[62, 52], [195, 52], [328, 52], [98, 524], [292, 524]], r: 32, kinds: [[132, 218], [250, 234], [146, 350], [276, 350]], gap: 4.1, sys: [24, 622, 342], out: [], tag: 1 };
 
 function init() {
   const root = document.getElementById('org'); if (!root) return;
-  root.innerHTML = '';
-  const svg = sv('svg', { viewBox: VB_OUT.join(' '), class: 'og-svg', role: 'img', 'aria-label': 'One task moving through a workstream, then several workstreams sharing state' }) as SVGSVGElement;
-  root.append(svg);
-  root.insertAdjacentHTML('beforeend', '<div class="og-bar"><p class="og-cap" aria-live="polite"><span class="og-k"></span><span class="og-t"></span></p><button class="og-play" type="button">Pause</button></div><p class="og-foot">The workstreams are real ones from this autumn; the flow is illustrative.</p>');
-  const { rule } = build(svg);
-  const cap = root.querySelector<HTMLElement>('.og-cap')!;
-  const btn = root.querySelector<HTMLButtonElement>('.og-play')!;
-  const focus = svg.querySelector<SVGGElement>('.og-stream.focus')!;
-  let run = 0, paused = false, userPaused = false, vb = [...VB_IN];
+  root.innerHTML = `<svg class="og-svg" role="img" aria-label="Guy, GPT, the Claude that manages each project, coding workers and independent reviewers all read from and add to one shared space of decisions, knowledge, evidence and views. SYS sits beneath it and connects it to computers, coding agents, jobs and files."></svg>
+    <div class="og-bar"><p class="og-cap" aria-live="off"><span class="og-h"></span><span class="og-t"></span></p><button class="og-play" type="button"></button></div>
+    <ol class="og-dots">${STEPS.map((s, i) => `<li><button type="button" data-s="${i}">${i + 1}<span> ${s.k}</span></button></li>`).join('')}</ol>
+    <p class="og-foot">The example is real: how the first version of the exhibit further down was made, on 25 December 2026. The manager built that one itself, and both reviewers were Claude, because the other provider had reached its usage limit. Every small dot is a real entry from the space where Sandbox is built, not from this example; which group it’s in, and the lines, are a sketch. Agents don’t all work alike. Some write in the space themselves, and others report through the manager who called them, which is what the dotted lines show.</p>`;
+  const svg = root.querySelector<SVGSVGElement>('svg')!, btn = root.querySelector<HTMLButtonElement>('.og-play')!, cap = root.querySelector<HTMLElement>('.og-cap')!;
+  const small = matchMedia('(max-width:767px)'); let plan = WIDE, at = 0, paused = reduce, seen = false, timer = 0, who: SVGElement[] = [], wires: SVGPathElement[] = [], left: SVGElement, sys: SVGElement;
+  const spot = (i: number): P => { const s = STEPS[i], [x, y] = plan.kinds[s.leave!], twice = STEPS.slice(0, i).some((q) => q.leave === s.leave); return [x + (twice ? 5 : -3) * plan.gap, y + (twice ? 4 : -2) * plan.gap]; };
 
-  const setVB = (v: number[]) => { vb = v; svg.setAttribute('viewBox', v.map((n) => n.toFixed(1)).join(' ')); };
-  const anim = (ms: number, id: number, step: (k: number) => void) => new Promise<void>((res) => {
-    const t0 = performance.now();
-    const f = (t: number) => { if (id !== run) return res(); const k = ease(Math.min(1, (t - t0) / ms)); step(k); k < 1 ? requestAnimationFrame(f) : res(); };
-    requestAnimationFrame(f);
-  });
-  const tween = (to: number[], ms: number, id: number) => { const from = [...vb]; return anim(ms, id, (k) => setVB(from.map((a, i) => a + (to[i] - a) * k))); };
-  const lit = (k: number) => focus.querySelectorAll('[data-k]').forEach((e) => e.classList.toggle('on', +e.getAttribute('data-k')! === k));
-  const chips = (on: boolean) => focus.querySelectorAll('.og-chip').forEach((e) => e.classList.toggle('on', on));
-  const say = ([k, t]: [string, string]) => { cap.classList.remove('in'); void cap.offsetWidth; cap.querySelector('.og-k')!.textContent = k; cap.querySelector('.og-t')!.textContent = t; cap.classList.add('in'); };
-  const nodes = [...svg.querySelectorAll<SVGGElement>(':scope > .og-node.me, :scope > .og-node.lead'), focus.querySelector<SVGGElement>('.og-node')!];
-  const light = (n: number) => nodes.forEach((g, i) => g.classList.toggle('lit', i < n));
-  const wait = async (ms: number, id: number) => { let left = ms; while (left > 0 && id === run) { await sleep(100); if (!paused) left -= 100; } };
-
-  async function loop(id: number) {
-    while (id === run) {
-      svg.dataset.phase = 'in'; setVB([...VB_IN]); lit(-1); chips(false); light(0);
-      await wait(500, id);
-      light(1); say(STEP_CAP[0]); await wait(2600, id);
-      light(2); say(STEP_CAP[1]); await wait(2800, id);
-      light(3); lit(0); say(STEP_CAP[2]); await wait(3600, id);
-      for (let k = 1; k < 5; k++) {
-        if (id !== run) return;
-        lit(k); say(STEP_CAP[k + 2]); if (k === 2) chips(true); await wait(3400, id);
-      }
-      lit(-1); say(STEP_CAP[7]); await wait(2200, id);
-      svg.dataset.phase = 'out'; say(ZOOM_CAPS[0]); await tween(VB_OUT, 1800, id); await wait(3400, id);
-      svg.dataset.phase = 'shared'; say(ZOOM_CAPS[1]); await wait(4200, id);
-      svg.dataset.phase = 'rules'; say(ZOOM_CAPS[2]);
-      for (const r of RULES) { rule.classList.remove('in'); await sleep(250); rule.textContent = r; rule.classList.add('in'); await wait(3800, id); }
-      await tween(VB_IN, 1400, id);
-    }
+  function draw() {
+    plan = small.matches ? TALL : WIDE; const [w, h] = plan.box, [cx, cy, rx, ry] = plan.room, [sx, sy, sw] = plan.sys; svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.classList.toggle('tall', small.matches);
+    const lines = sv('g', { class: 'og-wires' }, svg), via = sv('g', { class: 'og-via' }, svg);
+    // the manager also briefs workers and reviewers directly, and often writes down what they found
+    const [m, k, v] = [plan.who[2], plan.who[3], plan.who[4]]; if (!plan.tag) { sv('path', { d: `M${m[0] + 34},${m[1] + 40}Q${m[0] + 112},${(m[1] + k[1]) / 2 - 10} ${k[0] + 40},${k[1] - 32}` }, via); sv('path', { d: `M${m[0] + 46},${m[1] + 14}Q${m[0] + 190},${(m[1] + v[1]) / 2} ${v[0] + 46},${v[1] - 14}` }, via); }
+    sys = sv('g', { class: 'og-sys' }, svg); sv('path', { d: `M${cx},${cy + ry}V${sy}`, class: 'og-pipe' }, sys); plan.out.forEach(([x, y]) => sv('path', { d: `M${x},${sy + 40}V${y - 18}`, class: 'og-pipe' }, sys));
+    sv('rect', { x: sx, y: sy, width: sw, height: plan.tag ? 56 : 42, rx: 8 }, sys); sv('text', { x: sx + sw / 2, y: sy + (plan.tag ? 23 : 27), 'text-anchor': 'middle', class: 'og-st' }, sys, plan.tag ? 'SYS connects it all' : 'SYS connects the agents to the space, and to:');
+    if (plan.tag) sv('text', { x: sx + sw / 2, y: sy + 43, 'text-anchor': 'middle', class: 'og-ss' }, sys, 'computers · coding agents · jobs · files'); plan.out.forEach(([x, y], i) => sv('text', { x, y, 'text-anchor': 'middle', class: 'og-out' }, sys, OUT[i]));
+    wires = plan.who.map(([x, y]) => { const a = Math.atan2((cy - y) / ry, (cx - x) / rx), ex = cx - rx * Math.cos(a), ey = cy - ry * Math.sin(a); return sv('path', { d: `M${x},${y}L${ex},${ey}` }, lines) as SVGPathElement; });
+    sv('ellipse', { cx, cy, rx, ry, class: 'og-room' }, svg); const dots = sv('g', { class: 'og-ents' }, svg);
+    left = sv('g', { class: 'og-left' }, svg);
+    KINDS.forEach(([name, kinds], g) => {
+      const [x, y] = plan.kinds[g], ids = SB.places.filter((p) => kinds.includes(SB.kinds[p.k])), R = plan.gap * Math.sqrt(ids.length);
+      ids.forEach((p, i) => { const r = plan.gap * Math.sqrt(i + .5), t = i * 2.39996; sv('circle', { cx: (x + r * Math.cos(t)).toFixed(1), cy: (y + r * Math.sin(t)).toFixed(1), r: plan.tag ? 1.5 : 2.3, class: `m${p.m}` }, dots); });
+      sv('text', { x, y: y - R - (plan.tag ? 7 : 11), 'text-anchor': 'middle', class: 'og-kind' }, svg, name);
+    });
+    if (!plan.tag) sv('text', { x: cx, y: cy + ry - 18, 'text-anchor': 'middle', class: 'og-where' }, svg, 'Sandbox, the shared space');
+    who = plan.who.map(([x, y], i) => { const g = sv('g', { class: `og-who w${i}` }, svg); if (i === 2 || i === 3) [2, 1].forEach((n) => sv('circle', { cx: x + n * 6, cy: y - n * 4, r: plan.r, class: 'og-back' }, g)); sv('circle', { cx: x, cy: y, r: plan.r }, g);
+      const [n, s] = WHO[i], two = n.split(' '); if (two.length > 1) two.forEach((q, j) => sv('text', { x, y: y - 3 + j * (plan.tag ? 14 : 19), 'text-anchor': 'middle', class: 'og-n two' }, g, q)); else sv('text', { x, y: y + 6, 'text-anchor': 'middle', class: `og-n${n.length > 7 ? ' two' : ''}` }, g, n);
+      s.split(plan.tag ? / (?=\S+$)/ : /$^/).forEach((q, j) => sv('text', { x, y: y + plan.r + (plan.tag ? 17 : 24) + j * 15, 'text-anchor': 'middle', class: 'og-role' }, g, q)); return g; });
   }
-
-  if (reduce) { setVB(VB_OUT); svg.dataset.phase = 'rules'; say(['How it fits together', ZOOM_CAPS[0][1] + ' ' + ZOOM_CAPS[1][1]]); btn.hidden = true; return; }
-  setVB(VB_IN); svg.dataset.phase = 'in'; light(0);
-  let started = false;
-  new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting && !started) { started = true; run++; loop(run); }
-    paused = !e.isIntersecting || userPaused;
-  }), { threshold: 0.4 }).observe(root);
-  btn.addEventListener('click', () => { userPaused = !userPaused; paused = userPaused; btn.textContent = userPaused ? 'Play' : 'Pause'; });
+  function step(i: number, move = !reduce && !paused) {
+    at = i; const s = STEPS[i]; root!.querySelectorAll<HTMLElement>('[data-s]').forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    cap.querySelector('.og-h')!.textContent = s.k; cap.querySelector('.og-t')!.textContent = s.t; cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in');
+    who.forEach((g, k) => g.classList.toggle('on', s.sys || s.who.includes(k))); wires.forEach((p, k) => p.classList.toggle('on', s.sys || s.who.includes(k))); sys.classList.toggle('on', !!s.sys);
+    left.replaceChildren(); const done = STEPS.map((_, k) => k).filter((k) => k <= i && STEPS[k].leave !== undefined);
+    done.forEach((k, n) => { if (!n) return; const [x1, y1] = spot(done[n - 1]), [x2, y2] = spot(k); sv('path', { d: `M${x1},${y1}Q${(x1 + x2) / 2 + (y2 - y1) * .15},${(y1 + y2) / 2 - (x2 - x1) * .15} ${x2},${y2}`, class: k === i ? 'new' : '' }, left); });
+    done.forEach((k) => { const [x, y] = spot(k), g = sv('g', { class: k === i ? 'new' : '' }, left), r = plan.tag ? 9 : 12; sv('circle', { cx: x, cy: y, r }, g); sv('text', { x, y: y + (plan.tag ? 4 : 5), 'text-anchor': 'middle' }, g, String(k + 1)); });
+    if (move && s.leave !== undefined) s.who.forEach((k, n) => { const [x, y] = plan.who[k], [tx, ty] = spot(i), d = sv('circle', { cx: x, cy: y, r: 6, class: 'og-pulse' }, left); (d as SVGCircleElement).animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${tx - x}px,${ty - y}px)`, opacity: 1, offset: .9 }, { transform: `translate(${tx - x}px,${ty - y}px)`, opacity: 0 }], { duration: 1100, delay: n * 260, easing: 'ease-in-out', fill: 'both' }); });
+  }
+  const label = () => { btn.textContent = reduce ? 'Next step' : paused ? 'Play' : 'Pause'; };
+  function turn() { clearTimeout(timer); if (paused || !seen) return; timer = window.setTimeout(() => { step((at + 1) % STEPS.length); turn(); }, 3200 + STEPS[at].t.length * 34); }
+  btn.addEventListener('click', () => { cap.setAttribute('aria-live', reduce ? 'polite' : 'off'); if (reduce) { step((at + 1) % STEPS.length); return; } paused = !paused; label(); if (!paused) step((at + 1) % STEPS.length); turn(); });
+  root.querySelectorAll<HTMLElement>('[data-s]').forEach((b) => b.addEventListener('click', () => { cap.setAttribute('aria-live', 'polite'); step(Number(b.dataset.s), !reduce); paused = true; label(); clearTimeout(timer); }));
+  small.addEventListener('change', () => { draw(); step(at, false); });
+  draw(); label(); step(0, false);
+  new IntersectionObserver((es) => es.forEach((e) => { const was = seen; seen = e.isIntersecting; if (seen && !was) { if (!paused) step(at); turn(); } else if (!seen) clearTimeout(timer); }), { threshold: .3 }).observe(root);
 }
-
 init();
 export {};

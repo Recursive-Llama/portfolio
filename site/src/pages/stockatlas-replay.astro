@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="One real investigation, replayed — Guy Phipps">
+  <section class="chapter wrap" id="replay">
+    <p class="eyebrow">Atlas · from the first generation</p>
+    <h1 class="h2">One real investigation, replayed.</h1>
+    <div class="chapter-cols">
+      <p class="question">How did research become a map in the first version?</p>
+      <div class="chapter-copy">
+        <p>This is StockAtlas, the first deployment of Atlas, on 16 December 2026. That generation was retired on 25 December and the next is being prepared, so this page is kept as a record of what it did, not of how Atlas works now.</p>
+        <p class="inside"><a href="/#atlas">Back to Atlas today</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="atlas-shell view" id="atlas-explorer-view" aria-label="One real investigation, replayed">
+    <div class="wrap-wide">
+      <p class="ax-title"><b>One real investigation, replayed</b><span>StockAtlas · 16 Dec 2026 · real records, shortened to extracts · summaries are ours</span></p>
+      <div id="atlas-explorer" class="atlas-replay ax">
+        <noscript><p>An interactive replay of a real StockAtlas investigation: research records become relationships in a knowledge network that later agents navigate.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <script>import '../scripts/atlas-explorer';</script>
+</BaseLayout>
