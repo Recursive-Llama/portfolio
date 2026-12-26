@@ -58,4 +58,4 @@
 @media (max-width:767px) { .pj svg { display:none; } .pj-me { margin:0 0 12px; } .pj ul { grid-template-columns:1fr; gap:10px; padding-left:16px; border-left:2px solid var(--gold); } .pj figcaption { text-align:left; } }
 @media (min-width:900px) and (max-height:860px) { .pj { margin-top:20px; } .pj svg { height:28px; } .pj li { padding:10px 16px; font-size:14.5px; } .pj figcaption { margin-top:8px; } }
 @media (max-width:899px) { .og-view.view { padding-top:56px; padding-bottom:72px; } }
-#method .chapter-copy p { margin-bottom:22px; } #method .chapter-copy p:last-child { margin-bottom:0; }
+#method .chapter-copy p { margin-bottom:22px; } #sandbox .chapter-copy p { margin-bottom:20px; } :is(#method, #sandbox) .chapter-copy p:last-child { margin-bottom:0; }
